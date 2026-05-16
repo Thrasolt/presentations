@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MFT und die Zukunft der Liberalen</title>
+  <style>
+    :root {
+      --bg:       #0f0f0f;
+      --bg-card:  #1a1a1a;
+      --border:   #2a2a2a;
+      --text:     #e8e8e8;
+      --muted:    #888;
+      --accent:   #FFED00;
+      --accent2:  #009EE3;
+      --pink:     #e5007d;
+      --care:     #e57373;
+      --fair:     #81c784;
+      --loyal:    #64b5f6;
+      --auth:     #ffd54f;
+      --sanct:    #ce93d8;
+      --lib:      #ff8a65;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 18px;
+    }
+
+    .back-link {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      z-index: 100;
+      letter-spacing: 0.03em;
+    }
+    .back-link:hover { color: #fff; }
+
+    article {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 5rem 2rem 6rem;
+    }
+
+    header.post-header {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2.5rem;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pink);
+      border: 1px solid var(--pink);
+      border-radius: 2px;
+      padding: 0.2em 0.7em;
+      margin-bottom: 1.2rem;
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.8rem;
+    }
+    .lede {
+      font-size: 1.18rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.55;
+    }
+    .meta {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 3rem 0 1rem;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 2rem 0 0.6rem;
+      color: var(--accent2);
+    }
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 1.4rem 0 0.4rem;
+      color: #fff;
+    }
+
+    p { margin: 0 0 1.1rem; }
+    p strong { color: #fff; }
+    em { color: rgba(255,255,255,0.92); }
+
+    ul, ol {
+      margin: 0 0 1.2rem 1.4rem;
+    }
+    li { margin-bottom: 0.4rem; }
+
+    blockquote {
+      border-left: 3px solid var(--pink);
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: rgba(255,255,255,0.82);
+    }
+    blockquote cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    .figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .figure img {
+      max-width: 100%;
+      height: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .figure figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .figure.wide img { max-width: 100%; }
+
+    .figure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .figure-grid .figure { margin: 0; }
+    @media (max-width: 640px) {
+      .figure-grid { grid-template-columns: 1fr; }
+    }
+
+    .callout {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.8rem 0;
+      font-size: 0.95rem;
+    }
+    .callout h4 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .callout.pink { border-left-color: var(--pink); }
+    .callout.pink h4 { color: var(--pink); }
+    .callout.blue { border-left-color: var(--accent2); }
+    .callout.blue h4 { color: var(--accent2); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 0.55rem 0.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-weight: 700;
+      color: #fff;
+      border-bottom: 2px solid var(--border);
+    }
+    td.party {
+      text-align: left;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+    tr.fdp-row td { background: rgba(255, 237, 0, 0.05); }
+    tr.fdp-row td.party { color: var(--accent); }
+
+    .foundation-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0;
+    }
+    .foundation-card.care    { border-left: 4px solid var(--care); }
+    .foundation-card.fair    { border-left: 4px solid var(--fair); }
+    .foundation-card.loyal   { border-left: 4px solid var(--loyal); }
+    .foundation-card.auth    { border-left: 4px solid var(--auth); }
+    .foundation-card.sanct   { border-left: 4px solid var(--sanct); }
+    .foundation-card.lib     { border-left: 4px solid var(--lib); }
+
+    .foundation-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+    }
+    .foundation-card.care h3   { color: var(--care); }
+    .foundation-card.fair h3   { color: var(--fair); }
+    .foundation-card.loyal h3  { color: var(--loyal); }
+    .foundation-card.auth h3   { color: var(--auth); }
+    .foundation-card.sanct h3  { color: var(--sanct); }
+    .foundation-card.lib h3    { color: var(--lib); }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .compare > div {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+    }
+    .compare .label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .compare blockquote {
+      margin: 0;
+      font-size: 0.95rem;
+      padding-left: 1rem;
+      border-left-width: 2px;
+    }
+    .compare .bad { border-left-color: var(--pink); }
+    .compare .good { border-left-color: var(--fair); }
+    @media (max-width: 640px) {
+      .compare { grid-template-columns: 1fr; }
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0;
+    }
+
+    .refs {
+      font-size: 0.85rem;
+      color: var(--muted);
+      list-style: none;
+      margin-left: 0;
+    }
+    .refs li {
+      padding-left: 1.2rem;
+      position: relative;
+      margin-bottom: 0.55rem;
+    }
+    .refs li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.1rem 1.5rem;
+      margin: 2rem 0 3rem;
+    }
+    .toc h4 {
+      margin: 0 0 0.6rem;
+      color: var(--accent);
+    }
+    .toc ol {
+      margin: 0 0 0 1.3rem;
+      font-size: 0.93rem;
+    }
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="../../index.html">← Alle Beiträge</a>
+
+  <article>
+
+    <header class="post-header">
+      <span class="kicker">Moralpsychologie · Politik</span>
+      <h1>MFT und die Zukunft der Liberalen</h1>
+      <p class="lede">
+        Warum die FDP an der 5-Prozent-Hürde scheitert, was Jonathan Haidts Moral Foundations Theory mit Steuersenkungen
+        zu tun hat – und wie eine Partei, die nur Liberty spricht, in einer Sechs-Geschmacks-Demokratie überlebt.
+      </p>
+      <p class="meta">Nach Jonathan Haidt · <em>The Righteous Mind</em> (2012) · Stand 2025/26</p>
+    </header>
+
+    <div class="toc">
+      <h4>Inhalt</h4>
+      <ol>
+        <li><a href="#haidt">Wer ist Jonathan Haidt?</a></li>
+        <li><a href="#elefant">Der Elefant und der Reiter</a></li>
+        <li><a href="#foundations">Die sechs moralischen Grundlagen</a></li>
+        <li><a href="#parteien">Die deutsche Parteienlandschaft im Moralprofil</a></li>
+        <li><a href="#fdp">Die FDP: Eine Partei, die nur eine Sprache spricht</a></li>
+        <li><a href="#strategie-a">Strategie A: Moral Reframing</a></li>
+        <li><a href="#strategie-b">Strategie B: Nische vertiefen</a></li>
+        <li><a href="#fazit">Take-Away</a></li>
+        <li><a href="#appendix">Appendix: Kritik &amp; MFQ-Kurztest</a></li>
+        <li><a href="#quellen">Quellen</a></li>
+      </ol>
+    </div>
+
+    <p>
+      Im Februar 2025 erhielt die FDP <strong>4,8 Prozent</strong> und scheiterte an der Fünf-Prozent-Hürde. Die meisten
+      Erklärungen blieben oberflächlich: Lindner sei unsympathisch, die Ampel ein Fehler, die Wahlkampagne schlecht.
+      Alles richtig – und alles zu kurz gegriffen. Die tiefere Diagnose liefert ein amerikanischer Sozialpsychologe,
+      der nie über die FDP gesprochen hat: <strong>Jonathan Haidt</strong>. Seine <em>Moral Foundations Theory</em>
+      erklärt, warum manche Parteien selbst mit guten Argumenten verlieren – und welche zwei Auswege es für die
+      deutschen Liberalen gibt.
+    </p>
+    <p>
+      Dieser Artikel führt durch Haidts Theorie, übersetzt sie auf die deutsche Parteienlandschaft und zeigt mit
+      Spiderchart-Profilen, wo die FDP heute steht und wohin sie sich bewegen kann.
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         TEIL 1 – HAIDT
+    ═══════════════════════════════════════════════ -->
+    <h2 id="haidt">1. Wer ist Jonathan Haidt?</h2>
+
+    <p>
+      Jonathan Haidt, geboren 1963 in New York, ist Sozialpsychologe und Moralphilosoph. Nach einem Philosophie-Studium
+      in Yale promovierte er 1992 in Pennsylvania, lehrte zwei Jahrzehnte an der University of Virginia und ist
+      seit 2011 Professor für ethische Führung an der NYU Stern School of Business. 2015 gründete er die
+      <em>Heterodox Academy</em>, eine Initiative für Meinungsvielfalt an Universitäten.
+    </p>
+
+    <p>
+      Wichtig für die Rezeption seiner Theorie ist Haidts eigene politische Verortung. Er bezeichnet sich als
+      „life-long Democrat who has drifted toward the center". Aufgewachsen in einem jüdisch-säkularen, linksliberalen
+      New Yorker Milieu, wurde er erst durch Feldforschung in Indien und Brasilien davon überzeugt, dass konservative
+      Moralkonzepte ebenso valide sind wie progressive – nur breiter aufgestellt. Seine These „Konservative verstehen
+      Liberale besser als umgekehrt" stammt also nicht aus konservativer Parteinahme, sondern aus dem dokumentierten
+      Selbstbeobachtungs-Prozess eines Linken.
+    </p>
+
+    <p>Drei Hauptwerke prägen seine Wirkung:</p>
+    <ul>
+      <li><strong>The Happiness Hypothesis</strong> (2006): Alte philosophische Weisheiten im Licht moderner Psychologie – das berühmte Bild vom „Elefanten und dem Reiter".</li>
+      <li><strong>The Righteous Mind</strong> (2012): NYT-Bestseller, in dem er die Moral Foundations Theory voll entfaltet.</li>
+      <li><strong>The Anxious Generation</strong> (2024): Wie Smartphones und soziale Medien eine Generation in die psychische Krise führen.</li>
+    </ul>
+
+    <h3>Moral Dumbfounding: Wenn die Vernunft schweigt</h3>
+    <p>
+      Den experimentellen Kern seiner Theorie legt Haidt mit zwei Gedankenexperimenten frei, mit denen er Probanden
+      konfrontiert. Beide Szenarien haben eine Gemeinsamkeit: <em>Niemand wird geschädigt</em>. Trotzdem ist die
+      moralische Ablehnung sofort und absolut.
+    </p>
+
+    <div class="callout pink">
+      <h4>Gedankenexperiment 1: Julie und Mark</h4>
+      <p style="margin-bottom:0">
+        Zwei volljährige Geschwister im Urlaub in Frankreich. Sie schlafen einmalig miteinander – mit doppelter
+        Verhütung (Pille und Kondom). Niemand erfährt davon. Keine körperlichen, psychischen oder sozialen Folgen.
+        Sie fühlen sich danach einander emotional näher. <strong>Ist das moralisch falsch?</strong>
+      </p>
+    </div>
+
+    <div class="callout pink">
+      <h4>Gedankenexperiment 2: Der Familienhund</h4>
+      <p style="margin-bottom:0">
+        Eine Familie liebt ihren Hund. Er wird durch einen Autounfall getötet. Die Familie hat gehört, dass Hundefleisch
+        in manchen Kulturen schmackhaft ist – und beschließt, ihn zum Abendessen zuzubereiten. Niemand sieht es, niemand
+        erfährt es. <strong>Ist das moralisch falsch?</strong>
+      </p>
+    </div>
+
+    <p>
+      Fast alle Probanden urteilen: „Ja, das ist falsch." Aber niemand kann es <em>begründen</em>. Sie suchen Argumente,
+      finden keine – und bleiben trotzdem bei ihrem Urteil. Haidt nennt das <strong>Moral Dumbfounding</strong>: Das
+      moralische Urteil kommt blitzschnell, intuitiv, emotional. Die Vernunft kommt hinterher – und sucht nach Gründen
+      für das, was längst entschieden ist.
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         ELEFANT UND REITER
+    ═══════════════════════════════════════════════ -->
+    <h2 id="elefant">2. Der Elefant und der Reiter</h2>
+
+    <p>
+      Aus diesem Befund entwickelt Haidt sein bekanntestes Bild. Der menschliche Geist besteht aus zwei sehr ungleichen
+      Akteuren:
+    </p>
+
+    <div class="compare">
+      <div>
+        <div class="label">🐘 Der Elefant</div>
+        <ul style="margin:0">
+          <li>Emotionen und Intuitionen</li>
+          <li>Automatisch, blitzschnell</li>
+          <li>Trifft die eigentlichen Moralurteile</li>
+          <li>~95 % unseres Denkens</li>
+        </ul>
+      </div>
+      <div>
+        <div class="label">🧑‍✈️ Der Reiter</div>
+        <ul style="margin:0">
+          <li>Rationales Denken</li>
+          <li>Langsam, bewusst</li>
+          <li>Rechtfertigt Urteile nachträglich</li>
+          <li>Pressesprecher, nicht Richter</li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote>
+      „The rider serves the elephant."
+      <cite>— Jonathan Haidt, <em>The Righteous Mind</em> (2012)</cite>
+    </blockquote>
+
+    <p>
+      Diese Erkenntnis ist fundamental: Wir glauben, wir denken rational über Moral nach – tatsächlich rechtfertigen wir
+      nur, was wir bereits intuitiv spüren. Wer in der Politik ausschließlich zum Reiter spricht (mit Zahlen, Statistiken,
+      ökonomischen Argumenten), hat ein Problem. Der Reiter mag nicken. Aber er ist es nicht, der entscheidet, wohin der
+      Wähler geht.
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         FOUNDATIONS
+    ═══════════════════════════════════════════════ -->
+    <h2 id="foundations">3. Die sechs moralischen Grundlagen</h2>
+
+    <p>
+      Haidts zentrale These: Menschliche Moral basiert auf mehreren angeborenen, aber kulturell geformten psychologischen
+      Systemen, die durch Evolution und soziale Selektion entstanden sind. Wie Geschmacksrezeptoren auf der Zunge –
+      universal vorhanden, aber unterschiedlich trainiert. Wer als Politiker nur ein oder zwei Gewürze nutzt, spricht
+      nur die Wähler an, die genau diese mögen.
+    </p>
+
+    <div class="callout">
+      <h4>Die Geschmacksrezeptoren-Metapher</h4>
+      <p style="margin-bottom:0">
+        Wähler sind Gäste mit sechs moralischen Geschmacksrezeptoren. Parteien sind Köche, die Botschaften wie Gerichte
+        kreieren. Wer alle sechs Rezeptoren anspricht, gewinnt die breiteste Kundschaft. Wer nur einen bedient,
+        bleibt eine Nischenadresse.
+      </p>
+    </div>
+
+    <p>Im Folgenden die sechs Grundlagen mit ihrem evolutionären Ursprung, typischem Trigger und politischer Übersetzung:</p>
+
+    <div class="foundation-card care">
+      <h3>① Care – Fürsorge (vs. Harm)</h3>
+      <p><strong>Evolution:</strong> Schutz von Nachkommen und Hilfsbedürftigen. Säugetiere, die Schwache vernachlässigten, gaben weniger Gene weiter.</p>
+      <p><strong>Trigger:</strong> Leidende Kinder, verletzte Tiere, Bilder von Elend.</p>
+      <p><strong>Politik:</strong> Sozialstaat, Krankenkasse, Kindergeld, Tierschutz, Klimaschutz für Kinder.</p>
+      <p><strong>Alltagsbeispiele:</strong> Ein Kind weint im Supermarkt – niemand reagiert. Ein Hund wird angefahren – der Fahrer fährt weiter. Bilder Ertrinkender im Mittelmeer.</p>
+    </div>
+
+    <div class="foundation-card fair">
+      <h3>② Fairness – Proportionalität (vs. Cheating)</h3>
+      <p><strong>Evolution:</strong> Reziproker Altruismus: Kooperation nur, wenn beide Seiten fair beitragen. Betrüger werden erkannt und gemieden.</p>
+      <p><strong>Trigger:</strong> Jemand betrügt das System, Steuerhinterziehung, Vitamin-B-Karrieren.</p>
+      <p><strong>Politik:</strong> Mindestlohn, Steuergerechtigkeit, Leistungsprinzip, Equal Pay.</p>
+      <p><strong>Wichtig:</strong> Links versteht Fairness als <em>Gleichheit</em>, Rechts als <em>Proportionalität</em> (Leistung = Verdienst). Derselbe Begriff, unterschiedliche moralische Logik.</p>
+    </div>
+
+    <div class="foundation-card loyal">
+      <h3>③ Loyalty – Treue (vs. Betrayal)</h3>
+      <p><strong>Evolution:</strong> Gruppenverteidigung. Wer die Gruppe verrät, gefährdet das Überleben aller.</p>
+      <p><strong>Trigger:</strong> Landesverrat, Fahne verbrennen, „Nestbeschmutzer", Streikbrecher.</p>
+      <p><strong>Politik:</strong> Patriotismus, Militär, Gewerkschaftssolidarität, „Deutschland zuerst".</p>
+      <p><strong>Alltagsbeispiele:</strong> Mitarbeiter wechselt mit Kundendaten zur Konkurrenz. Ex-Kanzler arbeitet für Gazprom. Politiker spricht im Ausland schlecht über Deutschland.</p>
+    </div>
+
+    <div class="foundation-card auth">
+      <h3>④ Authority – Ordnung (vs. Subversion)</h3>
+      <p><strong>Evolution:</strong> Hierarchien reduzieren innergruppliche Konflikte und stabilisieren das Zusammenleben.</p>
+      <p><strong>Trigger:</strong> Respektlosigkeit gegenüber Eltern, Lehrern, Richtern, Uniformierten.</p>
+      <p><strong>Politik:</strong> Recht und Ordnung, Polizei, Tradition, Respekt vor dem Gesetz.</p>
+      <p><strong>Alltagsbeispiele:</strong> Schüler beschimpft Lehrerin im Klassenraum. Aktivisten kleben sich auf Autobahn fest. Polizist wird in der U-Bahn ausgelacht.</p>
+    </div>
+
+    <div class="foundation-card sanct">
+      <h3>⑤ Sanctity – Reinheit (vs. Degradation)</h3>
+      <p><strong>Evolution:</strong> Ekel-Psychologie als Schutz vor Pathogenen und Parasiten. Später übertragen auf soziale und moralische Reinheit.</p>
+      <p><strong>Trigger:</strong> Tabubrüche, religiöse Entweihung, das „Falsche" essen.</p>
+      <p><strong>Politik:</strong> Religiöse Gesetze, Abtreibungsdebatte, Bioethik, Naturschutz als Heiligtum, Veganismus.</p>
+      <p><strong>Alltagsbeispiele:</strong> Restaurant serviert Hundefleisch als Delikatesse. Künstler verbrennt eine Bibel auf der Bühne. Jugendliche urinieren auf Stolpersteine.</p>
+    </div>
+
+    <div class="foundation-card lib">
+      <h3>⑥ Liberty – Freiheit (vs. Oppression)</h3>
+      <p><strong>Evolution:</strong> Ressentiment gegen Dominanz-Individuen innerhalb der Gruppe. „Bullies" wurden kollektiv eingedämmt.</p>
+      <p><strong>Trigger:</strong> Staatlicher Zwang, Nanny-State, Bevormundung, hohe Steuerlast als Übergriff.</p>
+      <p><strong>Politik:</strong> Bürgerrechte, Datenschutz, Anti-Establishment, Libertarismus, Antimonopol.</p>
+      <p><strong>Alltagsbeispiele:</strong> Staat schreibt vor, wie Sie heizen dürfen. Behörde liest Ihre WhatsApp-Chats mit. Impfpflicht als Jobvoraussetzung.</p>
+    </div>
+
+    <h3>Links vs. Rechts – das Kernmuster</h3>
+    <p>
+      Haidts wichtigster empirischer Befund: Progressive nutzen vor allem Care und Fairness („two-foundation morality").
+      Konservative bespielen alle sechs Grundlagen gleichmäßig stark („six-foundation morality"). Daraus folgt seine
+      provokanteste These:
+    </p>
+
+    <blockquote>
+      „Conservatives understand liberals better than liberals understand conservatives."
+      <cite>— Jonathan Haidt (2012)</cite>
+    </blockquote>
+
+    <p>
+      Konservative verfügen über ein breiteres moralisches Vokabular. Progressive verlieren Wähler, weil sie nur auf
+      Care und Fairness setzen – während Konservative das ganze Klavier spielen.
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         PARTEIEN
+    ═══════════════════════════════════════════════ -->
+    <h2 id="parteien">4. Die deutsche Parteienlandschaft im Moralprofil</h2>
+
+    <p>
+      Da es keine groß angelegte MFQ-Studie für deutsche Parteien gibt, stützt sich die folgende Analyse auf eine
+      qualitative Auswertung von Wahlprogrammen, politischer Rhetorik und einem Übertrag empirischer Muster aus
+      vergleichbaren westeuropäischen Demokratien. Die Spider-Charts visualisieren die Intensität, mit der jede Partei
+      die sechs Foundations bespielt.
+    </p>
+
+    <figure class="figure wide">
+      <img src="images/spider-vergleich-alle.svg" alt="Moralprofile aller deutschen Parteien im Vergleich" />
+      <figcaption>Spider-Charts aller sieben Parteien. Je weiter außen die Form, desto stärker bespielt die Partei diese Foundation.</figcaption>
+    </figure>
+
+    <h3>Tabellarischer Überblick</h3>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th style="color:var(--care)">Care</th>
+          <th style="color:var(--fair)">Fairness</th>
+          <th style="color:var(--loyal)">Loyalty</th>
+          <th style="color:var(--auth)">Authority</th>
+          <th style="color:var(--sanct)">Sanctity</th>
+          <th style="color:var(--lib)">Liberty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="party">SPD</td><td>●●●</td><td>●●●</td><td>●●</td><td>●●</td><td>●</td><td>●●</td></tr>
+        <tr><td class="party">Grüne</td><td>●●●</td><td>●●●</td><td>●</td><td>●</td><td>●●</td><td>●●</td></tr>
+        <tr><td class="party">CDU/CSU</td><td>●●</td><td>●●</td><td>●●●</td><td>●●●</td><td>●●●</td><td>●●</td></tr>
+        <tr class="fdp-row"><td class="party">FDP</td><td>●</td><td>●●</td><td>●</td><td>●●</td><td>●</td><td>●●●</td></tr>
+        <tr><td class="party">AfD</td><td>●●</td><td>●●</td><td>●●●</td><td>●●●</td><td>●●●</td><td>●●●</td></tr>
+        <tr><td class="party">BSW</td><td>●●●</td><td>●●●</td><td>●●●</td><td>●●</td><td>●●</td><td>●●</td></tr>
+        <tr><td class="party">Linke</td><td>●●●</td><td>●●●</td><td>●</td><td>●</td><td>●</td><td>●●</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem; color:var(--muted)">
+      ●●● stark · ●● mittel · ● schwach · qualitative Schätzung – keine MFQ-Messdaten für DE-Parteien
+    </p>
+
+    <h3>SPD – Die Fürsorge-Partei</h3>
+    <figure class="figure">
+      <img src="images/spider-spd.svg" alt="Moralprofil SPD" />
+      <figcaption>SPD: stark auf Care und Fairness, mittel auf Loyalty (Gewerkschaftssolidarität).</figcaption>
+    </figure>
+    <p>
+      Dominante Grundlagen: <strong>Care</strong> (Sozialstaat, Rente, Pflege), <strong>Fairness</strong> (Mindestlohn,
+      gleiche Chancen), <strong>Loyalität</strong> (Gewerkschaften). Typische Frames: „Niemand darf zurückgelassen
+      werden", „Leistung muss sich lohnen", „Zusammenhalt stärken".
+    </p>
+    <p>
+      Haidt-Diagnose: Starke Resonanz bei Care-sensitiven Wählern – aber schwache Ansprache der Authority/Sanctity-Wählerschaft.
+      Die SPD verliert traditionelle Arbeitermilieus an die AfD, weil die ihre Loyalty- und Authority-Bedürfnisse besser bedient.
+    </p>
+
+    <h3>Grüne – Fürsorge mit Reinheits-Frame</h3>
+    <figure class="figure">
+      <img src="images/spider-gruene.svg" alt="Moralprofil Grüne" />
+      <figcaption>Grüne: Care und Fairness wie SPD, aber zusätzlich Sanctity (Natur als Heiligtum).</figcaption>
+    </figure>
+    <p>
+      Dominante Grundlagen: <strong>Care</strong> (Klima, Natur, Tiere), <strong>Fairness</strong> (Klimagerechtigkeit),
+      <strong>Sanctity</strong> (Natur als Heiligtum). Typische Frames: „Die Erde verschmutzen ist eine Sünde",
+      „Unsere Kinder verdienen eine saubere Welt", „Klimagerechtigkeit jetzt".
+    </p>
+    <p>
+      Haidt-Diagnose: Der Sanctity-Frame schafft starke emotionale Bindung in der Stammwählerschaft – wirkt aber auf
+      Authority-orientierte Wähler wie moralische Bevormundung. Klassisches Polarisierungs-Profil.
+    </p>
+
+    <h3>CDU/CSU – Das konservative Vollspektrum</h3>
+    <figure class="figure">
+      <img src="images/spider-cdu.svg" alt="Moralprofil CDU/CSU" />
+      <figcaption>CDU/CSU: stark auf Loyalty, Authority, Sanctity – das klassische konservative „Sechs-Grundlagen-Profil".</figcaption>
+    </figure>
+    <p>
+      Dominante Grundlagen: <strong>Loyalität</strong> (Nation, Familie, Heimat), <strong>Autorität</strong>
+      (Recht &amp; Ordnung), <strong>Heiligkeit</strong> (christliche Leitkultur). Typische Frames: „Sicherheit und
+      Ordnung", „Deutschland verantwortungsvoll regieren", „Abendländische Werte bewahren".
+    </p>
+    <p>
+      Haidt-Diagnose: Breitestes Moralspektrum aller Volksparteien. Kann theoretisch alle Wählersegmente ansprechen –
+      verliert aber bei Fairness an Glaubwürdigkeit.
+    </p>
+
+    <h3>AfD – Das Sechs-Grundlagen-Modell</h3>
+    <figure class="figure">
+      <img src="images/spider-afd.svg" alt="Moralprofil AfD" />
+      <figcaption>AfD: die einzige deutsche Partei, die alle sechs Grundlagen gleichzeitig und intensiv bespielt.</figcaption>
+    </figure>
+    <p>
+      Dominante Grundlagen: <strong>Loyalität</strong> („Das Volk"), <strong>Autorität</strong> (starker Staat, Abschiebungen),
+      <strong>Heiligkeit</strong> (kulturelle Reinheit), <strong>Freiheit</strong> (Anti-Establishment). Typische Frames:
+      „Unser Land zuerst", „Wir sind das Volk", „Der Staat versagt – wir sprechen die Wahrheit".
+    </p>
+    <p>
+      Haidt-Diagnose: Maximale emotionale Reichweite, besonders bei abgehängten Wählern. Die einzige deutsche Partei,
+      die alle sechs Foundations gleichzeitig und intensiv bedient – ähnlich dem Muster US-amerikanischer Konservativer.
+    </p>
+
+    <h3>BSW – Das neue Vollspektrum-Linkspopulismus</h3>
+    <figure class="figure">
+      <img src="images/spider-bsw.svg" alt="Moralprofil BSW" />
+      <figcaption>BSW: linke Care/Fairness kombiniert mit rechtem Loyalty-Frame – eine in Deutschland einzigartige Mischung.</figcaption>
+    </figure>
+    <p>
+      Dominante Grundlagen: <strong>Care</strong> (Rente, Löhne), <strong>Fairness</strong> (Anti-Eliten, Umverteilung),
+      <strong>Loyalität</strong> (Deutschland zuerst, Anti-Globalismus), <strong>Autorität</strong> (starker Staat, Friedenspolitik).
+      Typische Frames: „Frieden statt Waffen – für unser Land", „Die da oben gegen uns hier unten", „Grenzen schützen,
+      Lohndrückerei stoppen".
+    </p>
+    <p>
+      Haidt-Diagnose: BSW kombiniert linke Care/Fairness mit rechtem Loyalty-Frame – ein bisher in Deutschland
+      einzigartiges Profil, das Wähler von SPD, Linke <em>und</em> AfD anzieht.
+    </p>
+
+    <h3>Die Linke – Die klassische Zwei-Grundlagen-Linke</h3>
+    <figure class="figure">
+      <img src="images/spider-linke.svg" alt="Moralprofil Die Linke" />
+      <figcaption>Die Linke: das reinste „Two-Foundation"-Profil Deutschlands – Care und Fairness, kaum Loyalty.</figcaption>
+    </figure>
+    <p>
+      Dominante Grundlagen: <strong>Care</strong> (Armut, Obdachlosigkeit), <strong>Fairness</strong> (Gleichheit,
+      Umverteilung, Klassenkampf), <strong>Liberty</strong> (Anti-Überwachung, Grundrechte). Typische Frames:
+      „Reichtum besteuern, Armut bekämpfen", „Solidarität kennt keine Grenzen", „Kein Mensch ist illegal".
+    </p>
+    <p>
+      Haidt-Diagnose: Reinste „Two-Foundation"-Partei Deutschlands. Lehnt gruppenbezogene Loyalty bewusst ab und
+      ersetzt sie durch universalistische Solidarität – eine Care-Ausdehnung auf alle Menschen. Das kollidiert mit den
+      starken Loyalty-Instinkten traditioneller Arbeiterwähler – und erklärt, warum die Linke Basis an BSW und SPD verliert.
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         FDP
+    ═══════════════════════════════════════════════ -->
+    <h2 id="fdp">5. Die FDP: Eine Partei, die nur eine Sprache spricht</h2>
+
+    <figure class="figure">
+      <img src="images/spider-fdp.svg" alt="Moralprofil FDP" />
+      <figcaption>FDP: die schmalste moralische Form aller deutschen Parteien. Liberty stark, alles andere blass.</figcaption>
+    </figure>
+
+    <p>
+      Die FDP spricht eine der engsten moralischen Sprachen aller deutschen Parteien. Aktiv bespielt werden nur zwei
+      Foundations: <strong>Freiheit</strong> (Eigenverantwortung, weniger Staat, Bürgerrechte) und <strong>Fairness als
+      Leistung</strong> (wer arbeitet, soll profitieren). Care ist fast absent. Loyalität schwach. Autorität ambivalent.
+      Heiligkeit praktisch null.
+    </p>
+
+    <h3>Warum die FDP 2025 gescheitert ist</h3>
+    <p>Die MFT-Analyse liefert vier Diagnosen, die zusammen das 4,8-Prozent-Ergebnis erklären:</p>
+
+    <div class="callout pink">
+      <h4>❌ Care-Vakuum in der Krise</h4>
+      <p style="margin-bottom:0">
+        Während Inflation und Energiekrise Millionen trafen, sprach die FDP über Schuldenbremse. Kein Care-Signal in
+        einer Zeit, in der Wähler Care brauchten.
+      </p>
+    </div>
+
+    <div class="callout pink">
+      <h4>❌ Ampelbruch als Verrat</h4>
+      <p style="margin-bottom:0">
+        Lindners Koalitionsbruch wurde von vielen als Loyalty-Versagen wahrgenommen: Die FDP „verriet" die Koalition
+        für eigene Interessen – Vertrauensverlust auch in der eigenen Wählerschaft.
+      </p>
+    </div>
+
+    <div class="callout pink">
+      <h4>❌ Liberty-Trigger erloschen</h4>
+      <p style="margin-bottom:0">
+        2021 mobilisierte die FDP mit Anti-Lockdown-Liberty. Nach dem Pandemie-Ende war dieser emotionale Trigger weg –
+        kein Ersatz wurde gefunden.
+      </p>
+    </div>
+
+    <div class="callout pink">
+      <h4>❌ Authority-Defizit Lindner</h4>
+      <p style="margin-bottom:0">
+        Lindners Habitus wirkte auf viele Wähler arrogant und belehrend – ein Persona-Problem, das Authority-sensible
+        Wähler abstieß statt anzuzog.
+      </p>
+    </div>
+
+    <p>
+      Das ist keine Pechsträhne. Es ist ein strukturelles Problem: Eine Partei, die ihren einzigen emotionalen Trigger
+      verliert, hat keine Reserven. Reine Freiheits-Rhetorik mobilisiert nach Brady et al. (2017) und Feinberg/Willer (2015)
+      nur libertär-orientierte Wähler (~10–15 %). Ohne Care, Fairness und Loyalty verliert die FDP die Mitte – und
+      unterschreitet die 5-Prozent-Hürde.
+    </p>
+
+    <h3>Zwei Strategien – eine Entscheidung</h3>
+    <p>Aus der MFT-Analyse ergeben sich zwei tragfähige strategische Wege, die diametral entgegengesetzt funktionieren:</p>
+
+    <div class="compare">
+      <div>
+        <div class="label" style="color:var(--accent2)">🔄 Strategie A</div>
+        <h4 style="margin-top:0; color:var(--accent2)">Moral Reframing</h4>
+        <p style="font-size:0.92rem; margin-bottom:0.4rem">
+          Freiheit bleibt Kern – aber Care, Fairness und Loyalität werden durch gezieltes Reframing ergänzt.
+        </p>
+        <p style="font-size:0.82rem; color:var(--muted); margin:0">Risiko: Authentizitätsproblem, wenn Policy-Änderung ausbleibt.</p>
+      </div>
+      <div>
+        <div class="label" style="color:var(--accent)">🎯 Strategie B</div>
+        <h4 style="margin-top:0; color:var(--accent)">Nischen-Strategie</h4>
+        <p style="font-size:0.92rem; margin-bottom:0.4rem">
+          Nicht alle ansprechen – sondern die eigene Nische konsequent dominieren.
+        </p>
+        <p style="font-size:0.82rem; color:var(--muted); margin:0">Risiko: Geringe Fehlertoleranz – die Kernzielgruppe muss mobilisiert werden.</p>
+      </div>
+    </div>
+
+    <blockquote>
+      Die Kernfrage: Wollen wir mehr Menschen von uns überzeugen – oder die richtigen Menschen radikaler begeistern?
+    </blockquote>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         STRATEGIE A
+    ═══════════════════════════════════════════════ -->
+    <h2 id="strategie-a">6. Strategie A: Moral Reframing</h2>
+
+    <figure class="figure">
+      <img src="images/spider-fdp-strategie-a.svg" alt="FDP Strategie A: Reframing-Profil" />
+      <figcaption>Strategie A: Die FDP erweitert ihr Moralprofil. Liberty bleibt stark, Care, Fairness und Loyalty kommen dazu.</figcaption>
+    </figure>
+
+    <p>
+      Reframing bedeutet: Die Policy bleibt liberal – aber die emotionale Sprache öffnet neue Wählersegmente. Studien
+      verorten ~25–35 Prozent der Wähler als gleichzeitig fiskalkonservativ <em>und</em> Care-sensitiv. Viele davon
+      wählen aktuell CDU oder gar nicht – weil die FDP keine Care-Sprache spricht. Feinberg und Willer (2015) zeigen
+      empirisch: Reframing identischer Policies in der Moralsprache der Zielgruppe steigert die Zustimmung um
+      15–25 Prozentpunkte.
+    </p>
+
+    <h3>Elefant und Reiter im Reframing</h3>
+    <div class="compare">
+      <div>
+        <div class="label">🧑‍✈️ Was die FDP heute tut</div>
+        <ul style="margin:0">
+          <li>Schuldenbremse als Verfassungsfrage</li>
+          <li>Steuerquote, BIP, Standortlogik</li>
+          <li>Marktmechanismen, Effizienz</li>
+        </ul>
+        <p style="font-size:0.85rem; color:var(--muted); margin-top:0.6rem">Sie spricht zum Reiter. Der nickt – aber er entscheidet nicht.</p>
+      </div>
+      <div>
+        <div class="label">🐘 Was Reframing ändert</div>
+        <ul style="margin:0">
+          <li>„Damit Eltern Zeit für Kinder haben"</li>
+          <li>„Damit Aufsteiger nicht bestraft werden"</li>
+          <li>„Damit unsere Kinder nicht für uns zahlen"</li>
+        </ul>
+        <p style="font-size:0.85rem; color:var(--muted); margin-top:0.6rem">Dieselbe Policy – aber Bilder, die den Elefanten bewegen.</p>
+      </div>
+    </div>
+
+    <h3>Fünf konkrete Reframing-Empfehlungen</h3>
+
+    <h4>1. Freiheit durch Care rahmen</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Bürger müssen selbst entscheiden, wie sie ihr Geld ausgeben."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ MFT-optimiert</div>
+        <blockquote class="good">„Wir entlasten Familien, damit Eltern mehr Zeit für ihre Kinder haben – nicht der Staat entscheidet, was gut für Ihre Familie ist."</blockquote>
+      </div>
+    </div>
+
+    <h4>2. Fairness als Leistungs-Gerechtigkeit</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Steuersenkungen für Unternehmen stärken den Standort."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ MFT-optimiert</div>
+        <blockquote class="good">„Wer hart arbeitet, darf am Ende des Monats nicht weniger haben als jemand, der nicht arbeitet. Das ist eine Frage der Gerechtigkeit."</blockquote>
+      </div>
+    </div>
+
+    <h4>3. Loyalität zur nächsten Generation</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Die Schuldenbremse ist verfassungsrechtlich geboten."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ MFT-optimiert</div>
+        <blockquote class="good">„Unsere Kinder dürfen nicht für unsere Fehler zahlen. Schulden heute sind Steuern morgen – das ist unsolidarisch gegenüber der nächsten Generation."</blockquote>
+      </div>
+    </div>
+
+    <h4>4. Autorität durch Rechtsstaat</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Wir brauchen weniger Regulierung."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ MFT-optimiert</div>
+        <blockquote class="good">„Gleiche Regeln für alle – ob Großkonzern oder kleiner Handwerksbetrieb. Ein starker Rechtsstaat schützt die Ehrlichen vor den Betrügern."</blockquote>
+      </div>
+    </div>
+
+    <h4>5. Sanctity – die übersehene Foundation</h4>
+    <p>
+      Sanctity klingt religiös, ist es aber nicht nur. Die FDP kann sie säkular nutzen – etwa durch digitale
+      Privatsphäre („Die Würde des Menschen ist unantastbar, auch digital"), Rechtsstaatlichkeit als heiliges Gut
+      („Das Grundgesetz schützt uns vor staatlicher Willkür") oder Marktintegrität gegen politische Korruption
+      („Lobbyismus beschmutzt den freien Markt").
+    </p>
+
+    <div class="callout pink">
+      <h4>⚠️ Grenzen des Reframings</h4>
+      <p style="margin-bottom: 0.6rem">
+        Reframing ist kein Allheilmittel. Drei Risiken:
+      </p>
+      <ul style="margin-bottom: 0">
+        <li><strong>Authentizitätsproblem:</strong> Eine FDP, die plötzlich „soziale Verantwortung" predigt, ohne Policy-Änderung, wirkt unglaubwürdig.</li>
+        <li><strong>Moral Licensing:</strong> Wer Care kommuniziert, wird an Care-Ergebnissen gemessen.</li>
+        <li><strong>Persona muss passen:</strong> Reframing funktioniert nur, wenn die Kommunikatorpersona glaubhaft ist.</li>
+      </ul>
+    </div>
+
+    <p>
+      Fazit Strategie A: Reframing ist ein Werkzeug – kein Kostüm. Es muss von echter Policy-Entwicklung begleitet werden.
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         STRATEGIE B
+    ═══════════════════════════════════════════════ -->
+    <h2 id="strategie-b">7. Strategie B: Nische vertiefen</h2>
+
+    <figure class="figure">
+      <img src="images/spider-fdp-strategie-b.svg" alt="FDP Strategie B: Nischen-Profil" />
+      <figcaption>Strategie B: Liberty und Fairness (Leistung) auf maximale Intensität – alles andere bewusst niedrig.</figcaption>
+    </figure>
+
+    <p>
+      Die Nischen-Strategie geht in die genau entgegengesetzte Richtung. Statt sich zu verbreitern, vertieft sich die
+      FDP. Liberty und Fairness (Leistung) werden auf maximale Intensität gespielt, alle anderen Foundations bleiben
+      bewusst niedrig. Das Profil wird <em>schärfer</em>, nicht breiter.
+    </p>
+
+    <h3>Das Argument: Koalitionen zerstören das Profil</h3>
+    <p>
+      MFT-Befund: FDP-Kernwähler haben einen fundamentalen Foundation-Konflikt mit Grünen und SPD. Grüne bespielen
+      Care und Sanctity (Naturreinheit) – für Liberty-orientierte Wähler ist das die Partei der Verbote und der
+      Bevormundung. SPD versteht Fairness als <em>Gleichheit</em> und Umverteilung – das direkte Gegenteil der FDP-Fairness
+      als Leistungsproportion. Die Ampel-Erfahrung 2021–2024 hat dies materialisiert: Bürgergeld, Klimasubventionen,
+      Schulden – die eigene Wählerschaft erlebte dies als vollständige Aufgabe der Kernwerte.
+    </p>
+
+    <blockquote>
+      Besser 7 % in der Opposition als 5 % als unkenntlicher Koalitionspartner.
+    </blockquote>
+
+    <h3>Die Rechnung</h3>
+    <p>
+      ~15–20 Prozent der deutschen Wähler haben starke Liberty- und Leistungsorientierung. Aktuell wählen viele davon
+      gar nicht – oder zähneknirschend CDU. Wenn die FDP davon 40 statt 30 Prozent erreicht: <strong>6 Prozent statt
+      4,5 Prozent</strong> – über der Hürde, mit Profil.
+    </p>
+
+    <h3>Elefant und Reiter in der Nische</h3>
+    <div class="compare">
+      <div>
+        <div class="label">🧑‍✈️ Der Fehler heute</div>
+        <ul style="margin:0">
+          <li>„Wir senken die Steuern für Wachstum"</li>
+          <li>„Bürokratieabbau für die Wirtschaft"</li>
+          <li>„Marktwirtschaftliche Lösungen"</li>
+        </ul>
+        <p style="font-size:0.85rem; color:var(--muted); margin-top:0.6rem">Die FDP argumentiert ökonomisch – nur zum Reiter.</p>
+      </div>
+      <div>
+        <div class="label">🐘 Was Nische ändert</div>
+        <ul style="margin:0">
+          <li>„Dein Geld – deine Freiheit"</li>
+          <li>„Wir gegen den Nanny-Staat"</li>
+          <li>„Die Partei der Macher und Aufsteiger"</li>
+        </ul>
+        <p style="font-size:0.85rem; color:var(--muted); margin-top:0.6rem">Identität, Feindbild, Zugehörigkeit – das mobilisiert den Elefanten.</p>
+      </div>
+    </div>
+
+    <h3>Fünf konkrete Nischen-Empfehlungen</h3>
+
+    <h4>1. Steuern als Freiheitsfrage</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Wir wollen die Steuern senken, um Wachstum zu fördern."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ Nischen-optimiert</div>
+        <blockquote class="good">„Jeder Euro, den der Staat dir wegnimmt, ist ein Euro weniger Selbstbestimmung. Wer aufsteht, arbeitet und Risiken trägt, hat das Recht auf sein Geld. Punkt."</blockquote>
+      </div>
+    </div>
+
+    <h4>2. Leistung vs. Umverteilung zuspitzen</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Das Bürgergeld muss reformiert werden, um Fehlanreize zu beseitigen."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ Nischen-optimiert</div>
+        <blockquote class="good">„Wer aufsteht, arbeitet und Verantwortung übernimmt, darf nicht schlechter dastehen als jemand, der es nicht tut. Das ist keine Frage der Ideologie – das ist Gerechtigkeit. Und wir sind die einzige Partei, die das wirklich meint."</blockquote>
+      </div>
+    </div>
+
+    <h4>3. Feindbilder schärfen</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Wir lehnen übermäßige staatliche Eingriffe ab und setzen auf Marktmechanismen."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ Nischen-optimiert</div>
+        <blockquote class="good">„Der Nanny-Staat sagt dir, was du essen, fahren und heizen darfst. Umverteilungsparteien nehmen dein Geld und verwalten es schlechter als du. Wir sind die einzige Partei, die das klar ausspricht – und dagegen kämpft."</blockquote>
+      </div>
+    </div>
+
+    <h4>4. Zielgruppe direkt ansprechen</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Wir stehen für die Mitte der Gesellschaft und für alle, die Leistung schätzen."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ Nischen-optimiert</div>
+        <blockquote class="good">„Selbstständige, Gründer, Fachkräfte, Aufsteiger – ihr tragt dieses Land. Ihr zahlt die Steuern, die andere verteilen. Ihr geht das Risiko ein, von dem andere profitieren. Wir sind eure Partei. Die einzige."</blockquote>
+      </div>
+    </div>
+
+    <h4>5. Polarisierung als Profil</h4>
+    <div class="compare">
+      <div>
+        <div class="label">❌ Aktuell</div>
+        <blockquote class="bad">„Wir sind kompromissbereit und suchen konstruktive Lösungen mit allen demokratischen Parteien."</blockquote>
+      </div>
+      <div>
+        <div class="label">✅ Nischen-optimiert</div>
+        <blockquote class="good">„Wir sagen, was die anderen nicht sagen. Wir vertreten, was die anderen nicht vertreten. Wer für alles offen ist, ist für niemanden da. Die FDP ist unbequem – und das ist ihre Stärke."</blockquote>
+      </div>
+    </div>
+
+    <div class="callout pink">
+      <h4>⚠️ Grenzen der Nischen-Strategie</h4>
+      <ul style="margin-bottom: 0">
+        <li><strong>Geringe Fehlertoleranz:</strong> Nischen haben keine Reserven – jede Wahlkampf-Panne wiegt doppelt.</li>
+        <li><strong>Koalitionsfähigkeit:</strong> Scharfe Polarisierung macht Koalitionsverhandlungen schwieriger.</li>
+        <li><strong>Nischen-Schrumpfung:</strong> AfD besetzt ebenfalls Liberty-Frames – die FDP muss klare Differenzierung liefern.</li>
+      </ul>
+    </div>
+
+    <p>
+      Fazit Strategie B: Die Nischen-Strategie ist nur tragfähig, wenn die Nische groß genug ist und die Mobilisierung
+      nahezu perfekt gelingt.
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         FAZIT
+    ═══════════════════════════════════════════════ -->
+    <h2 id="fazit">8. Take-Away</h2>
+
+    <p style="font-size:1.18rem; line-height:1.5">
+      <strong>Moral gewinnt Wahlen – nicht Argumente.</strong><br>
+      Die FDP hat zwei Wege: <strong>breiter werden</strong> oder <strong>tiefer gehen</strong>.<br>
+      <span style="color:var(--accent)">Die einzig verlorene Option ist die Mitte zwischen beiden.</span>
+    </p>
+
+    <div class="compare">
+      <div>
+        <h4 style="color:var(--accent2); margin-top:0">🔄 Strategie A – Reframing</h4>
+        <p style="margin:0; font-size:0.95rem">
+          Freiheit bleibt der Kern. Ergänzt durch Care (Familie), Fairness (Leistung), Loyalität (Generationen).
+          Mehr Wähler erreichen – ohne Identitätswechsel.
+        </p>
+      </div>
+      <div>
+        <h4 style="color:var(--accent); margin-top:0">🎯 Strategie B – Nische</h4>
+        <p style="margin:0; font-size:0.95rem">
+          Liberty und Leistung maximal zuspitzen. Die Kernzielgruppe radikal mobilisieren statt in die Breite zu gehen.
+          Schärfe als Vertrauenssignal.
+        </p>
+      </div>
+    </div>
+
+    <blockquote>
+      Beide Strategien sind tragfähig. Keine ist automatisch überlegen. Beide verlangen Konsequenz – und beide scheitern
+      an Halbheiten. MFT zeigt: Halbherzigkeit zwischen den Strategien (etwas Reframing, etwas Schärfe) ist der schlechteste
+      Weg. Sie aktiviert keinen Elefanten und überzeugt keinen Reiter.
+    </blockquote>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         APPENDIX
+    ═══════════════════════════════════════════════ -->
+    <h2 id="appendix">9. Appendix: Kritik &amp; MFQ-Kurztest</h2>
+
+    <h3>Gegenstimmen zur MFT</h3>
+    <p>
+      MFT ist einflussreich – aber wissenschaftlich nicht unumstritten. Wer mit MFT politisch arbeitet, sollte die
+      Grenzen kennen:
+    </p>
+    <ul>
+      <li><strong>Suhler &amp; Churchland (2011)</strong> – Kritik am „Moral Nativism": Haidts angeborene Module seien spekulativ und neurowissenschaftlich nicht belegt.</li>
+      <li><strong>Darcia Narvaez</strong> – Reduktion auf 5–6 Foundations sei „kulturell kontaminiert". Alternative: Triune-Ethics-Modell mit drei evolutionären Orientierungen.</li>
+      <li><strong>Sinn &amp; Hayes (2017)</strong> – Faktorenanalysen finden die 5–6-Faktor-Struktur nicht stabil reproduzierbar. Alternative: 2-Faktor-Modell („Individualizing" vs. „Binding").</li>
+      <li><strong>Replikationsprobleme bei Sanctity</strong> – Sanctity-Items replizieren in säkularen Stichproben schlecht.</li>
+      <li><strong>WEIRD-Bias</strong> – Theorie aus westlichen, gebildeten, industrialisierten, reichen, demokratischen Stichproben. MFQ2 (2023) versucht dies zu korrigieren.</li>
+      <li><strong>Kausalitäts-Problem</strong> – Sind Foundations <em>Ursache</em> politischer Präferenzen oder werden sie <em>nachträglich</em> durch politische Sozialisation geformt?</li>
+    </ul>
+
+    <blockquote>
+      Konsequenz für die Politikberatung: MFT ist ein heuristisches Werkzeug, keine bewiesene Theorie. Sie liefert
+      Sprache, kein Naturgesetz.
+    </blockquote>
+
+    <h3>MFQ-Kurztest: Wer sind Sie moralisch?</h3>
+    <p>
+      Wie sehr ist die folgende Überlegung für Ihr moralisches Urteil relevant? (Skala: 0 = gar nicht, 5 = sehr stark)
+    </p>
+    <ul>
+      <li><strong style="color:var(--care)">① Care:</strong> „Ob jemand emotional gelitten hat."</li>
+      <li><strong style="color:var(--fair)">② Fairness:</strong> „Ob jemand, der hart gearbeitet hat, auch das bekommen hat, was er verdient."</li>
+      <li><strong style="color:var(--loyal)">③ Loyalty:</strong> „Ob die Handlung einer Person ihrer eigenen Gruppe Loyalität gezeigt hat."</li>
+      <li><strong style="color:var(--auth)">④ Authority:</strong> „Ob die Handlung jemanden ohne Respekt behandelt hat, der Autorität ausübt."</li>
+      <li><strong style="color:var(--sanct)">⑤ Sanctity:</strong> „Ob jemand etwas Anstößiges oder Ekelerregendes getan hat."</li>
+      <li><strong style="color:var(--lib)">⑥ Liberty:</strong> „Ob jemand seine Freiheit verloren hat, sein eigenes Leben zu führen."</li>
+    </ul>
+    <p style="font-size:0.85rem; color:var(--muted)">
+      Quelle: Moral Foundations Questionnaire (MFQ-30 / MFQ2), Graham et al. 2011 / Atari et al. 2023. Vollständiger Test: <em>moralfoundations.org</em>
+    </p>
+
+    <hr>
+
+    <!-- ═══════════════════════════════════════════════
+         QUELLEN
+    ═══════════════════════════════════════════════ -->
+    <h2 id="quellen">10. Quellen</h2>
+    <ul class="refs">
+      <li>Haidt, J. (2012). <em>The Righteous Mind: Why Good People are Divided by Politics and Religion.</em> Pantheon Books.</li>
+      <li>Haidt, J. (2006). <em>The Happiness Hypothesis.</em> Basic Books.</li>
+      <li>Haidt, J. (2024). <em>The Anxious Generation.</em> Penguin Press.</li>
+      <li>Graham, J., Haidt, J. &amp; Nosek, B. A. (2009). Liberals and conservatives rely on different sets of moral foundations. <em>Journal of Personality and Social Psychology.</em></li>
+      <li>Atari, M. et al. (2023). Morality Beyond the WEIRD: How the Nomological Network of Morality Varies Across Cultures. <em>JPSP.</em></li>
+      <li>Brady, W. J. et al. (2017). Emotion shapes the diffusion of moralized content in social networks. <em>PNAS.</em></li>
+      <li>Feinberg, M. &amp; Willer, R. (2015). From Gulf to Bridge: When Do Moral Arguments Facilitate Political Influence? <em>Personality and Social Psychology Bulletin.</em></li>
+      <li>Sinn, J. S. &amp; Hayes, M. W. (2017). Replacing the Moral Foundations. <em>Social Psychological &amp; Personality Science.</em></li>
+      <li>Haidt, J. (2001). The Emotional Dog and Its Rational Tail. <em>Psychological Review.</em></li>
+    </ul>
+
+    <p style="margin-top:3rem; font-size:0.85rem; color:var(--muted); text-align:center">
+      <a href="../../talks/moral-foundations-theory/index.html" style="color:var(--accent); text-decoration:none">→ Zur vollständigen Präsentation</a>
+      &nbsp;·&nbsp;
+      <a href="../../index.html" style="color:var(--muted); text-decoration:none">Alle Beiträge</a>
+    </p>
+
+  </article>
+</body>
+</html>

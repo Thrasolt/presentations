@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 480" width="1080" height="480">
+  <style>
+    .bg { fill: #0f0f0f; }
+    .title { font: 700 11px -apple-system, BlinkMacSystemFont, sans-serif; }
+    .label { font: 700 6px -apple-system, BlinkMacSystemFont, sans-serif; }
+    .axis { stroke: rgba(255,255,255,0.18); stroke-width: 0.5; }
+    .ring { fill: none; stroke: rgba(255,255,255,0.15); stroke-width: 0.5; }
+    .heading { font: 700 18px -apple-system, BlinkMacSystemFont, sans-serif; fill: #fff; }
+    .sub { font: 400 11px -apple-system, BlinkMacSystemFont, sans-serif; fill: rgba(255,255,255,0.5); }
+  </style>
+  <rect class="bg" x="0" y="0" width="1080" height="480"/>
+
+  <text class="heading" x="40" y="36">Moralprofile der deutschen Parteien</text>
+  <text class="sub" x="40" y="56">Achsen im Uhrzeigersinn: Care, Fairness, Loyalty, Authority, Sanctity, Liberty</text>
+
+  <!-- Reusable axes group via repetition (simpler than <use>) -->
+  <!-- Row 1 -->
+  <g transform="translate(40,90) scale(1.4)">
+    <text class="title" x="60" y="0" text-anchor="middle" fill="#fff">SPD</text>
+    <polygon class="ring" points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35"/>
+    <polygon class="ring" points="60,27 88.6,43.5 88.6,76.5 60,93 31.4,76.5 31.4,43.5"/>
+    <polygon class="ring" points="60,43 74.7,51.5 74.7,68.5 60,77 45.3,68.5 45.3,51.5"/>
+    <line class="axis" x1="60" y1="60" x2="60" y2="10"/><line class="axis" x1="60" y1="60" x2="103.3" y2="35"/><line class="axis" x1="60" y1="60" x2="103.3" y2="85"/><line class="axis" x1="60" y1="60" x2="60" y2="110"/><line class="axis" x1="60" y1="60" x2="16.7" y2="85"/><line class="axis" x1="60" y1="60" x2="16.7" y2="35"/>
+    <polygon points="60,10 103.3,35 88.6,76.5 60,93 45.3,68.5 31.4,43.5" fill="#e3000f" fill-opacity="0.4" stroke="#e3000f" stroke-width="1.2"/>
+    <text class="label" x="60" y="6" text-anchor="middle" fill="#e57373">C</text>
+    <text class="label" x="108" y="35" text-anchor="start" fill="#81c784">F</text>
+    <text class="label" x="108" y="88" text-anchor="start" fill="#64b5f6">L</text>
+    <text class="label" x="60" y="120" text-anchor="middle" fill="#ffd54f">A</text>
+    <text class="label" x="12" y="88" text-anchor="end" fill="#ce93d8">S</text>
+    <text class="label" x="12" y="35" text-anchor="end" fill="#ff8a65">Li</text>
+  </g>
+
+  <g transform="translate(220,90) scale(1.4)">
+    <text class="title" x="60" y="0" text-anchor="middle" fill="#fff">Grüne</text>
+    <polygon class="ring" points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35"/>
+    <polygon class="ring" points="60,27 88.6,43.5 88.6,76.5 60,93 31.4,76.5 31.4,43.5"/>
+    <polygon class="ring" points="60,43 74.7,51.5 74.7,68.5 60,77 45.3,68.5 45.3,51.5"/>
+    <line class="axis" x1="60" y1="60" x2="60" y2="10"/><line class="axis" x1="60" y1="60" x2="103.3" y2="35"/><line class="axis" x1="60" y1="60" x2="103.3" y2="85"/><line class="axis" x1="60" y1="60" x2="60" y2="110"/><line class="axis" x1="60" y1="60" x2="16.7" y2="85"/><line class="axis" x1="60" y1="60" x2="16.7" y2="35"/>
+    <polygon points="60,10 103.3,35 74.7,68.5 60,77 31.4,76.5 31.4,43.5" fill="#64a12d" fill-opacity="0.4" stroke="#64a12d" stroke-width="1.2"/>
+    <text class="label" x="60" y="6" text-anchor="middle" fill="#e57373">C</text><text class="label" x="108" y="35" text-anchor="start" fill="#81c784">F</text><text class="label" x="108" y="88" text-anchor="start" fill="#64b5f6">L</text><text class="label" x="60" y="120" text-anchor="middle" fill="#ffd54f">A</text><text class="label" x="12" y="88" text-anchor="end" fill="#ce93d8">S</text><text class="label" x="12" y="35" text-anchor="end" fill="#ff8a65">Li</text>
+  </g>
+
+  <g transform="translate(400,90) scale(1.4)">
+    <text class="title" x="60" y="0" text-anchor="middle" fill="#fff">CDU/CSU</text>
+    <polygon class="ring" points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35"/>
+    <polygon class="ring" points="60,27 88.6,43.5 88.6,76.5 60,93 31.4,76.5 31.4,43.5"/>
+    <polygon class="ring" points="60,43 74.7,51.5 74.7,68.5 60,77 45.3,68.5 45.3,51.5"/>
+    <line class="axis" x1="60" y1="60" x2="60" y2="10"/><line class="axis" x1="60" y1="60" x2="103.3" y2="35"/><line class="axis" x1="60" y1="60" x2="103.3" y2="85"/><line class="axis" x1="60" y1="60" x2="60" y2="110"/><line class="axis" x1="60" y1="60" x2="16.7" y2="85"/><line class="axis" x1="60" y1="60" x2="16.7" y2="35"/>
+    <polygon points="60,27 88.6,43.5 103.3,85 60,110 16.7,85 31.4,43.5" fill="#cccccc" fill-opacity="0.4" stroke="#cccccc" stroke-width="1.2"/>
+    <text class="label" x="60" y="6" text-anchor="middle" fill="#e57373">C</text><text class="label" x="108" y="35" text-anchor="start" fill="#81c784">F</text><text class="label" x="108" y="88" text-anchor="start" fill="#64b5f6">L</text><text class="label" x="60" y="120" text-anchor="middle" fill="#ffd54f">A</text><text class="label" x="12" y="88" text-anchor="end" fill="#ce93d8">S</text><text class="label" x="12" y="35" text-anchor="end" fill="#ff8a65">Li</text>
+  </g>
+
+  <g transform="translate(580,90) scale(1.4)">
+    <text class="title" x="60" y="0" text-anchor="middle" fill="#FFED00">FDP</text>
+    <polygon class="ring" points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35"/>
+    <polygon class="ring" points="60,27 88.6,43.5 88.6,76.5 60,93 31.4,76.5 31.4,43.5"/>
+    <polygon class="ring" points="60,43 74.7,51.5 74.7,68.5 60,77 45.3,68.5 45.3,51.5"/>
+    <line class="axis" x1="60" y1="60" x2="60" y2="10"/><line class="axis" x1="60" y1="60" x2="103.3" y2="35"/><line class="axis" x1="60" y1="60" x2="103.3" y2="85"/><line class="axis" x1="60" y1="60" x2="60" y2="110"/><line class="axis" x1="60" y1="60" x2="16.7" y2="85"/><line class="axis" x1="60" y1="60" x2="16.7" y2="35"/>
+    <polygon points="60,43 88.6,43.5 74.7,68.5 60,93 45.3,68.5 16.7,35" fill="#ffed00" fill-opacity="0.45" stroke="#ffed00" stroke-width="1.2"/>
+    <text class="label" x="60" y="6" text-anchor="middle" fill="#e57373">C</text><text class="label" x="108" y="35" text-anchor="start" fill="#81c784">F</text><text class="label" x="108" y="88" text-anchor="start" fill="#64b5f6">L</text><text class="label" x="60" y="120" text-anchor="middle" fill="#ffd54f">A</text><text class="label" x="12" y="88" text-anchor="end" fill="#ce93d8">S</text><text class="label" x="12" y="35" text-anchor="end" fill="#ff8a65">Li</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g transform="translate(40,290) scale(1.4)">
+    <text class="title" x="60" y="0" text-anchor="middle" fill="#fff">AfD</text>
+    <polygon class="ring" points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35"/>
+    <polygon class="ring" points="60,27 88.6,43.5 88.6,76.5 60,93 31.4,76.5 31.4,43.5"/>
+    <polygon class="ring" points="60,43 74.7,51.5 74.7,68.5 60,77 45.3,68.5 45.3,51.5"/>
+    <line class="axis" x1="60" y1="60" x2="60" y2="10"/><line class="axis" x1="60" y1="60" x2="103.3" y2="35"/><line class="axis" x1="60" y1="60" x2="103.3" y2="85"/><line class="axis" x1="60" y1="60" x2="60" y2="110"/><line class="axis" x1="60" y1="60" x2="16.7" y2="85"/><line class="axis" x1="60" y1="60" x2="16.7" y2="35"/>
+    <polygon points="60,27 88.6,43.5 103.3,85 60,110 16.7,85 16.7,35" fill="#009ee0" fill-opacity="0.4" stroke="#009ee0" stroke-width="1.2"/>
+    <text class="label" x="60" y="6" text-anchor="middle" fill="#e57373">C</text><text class="label" x="108" y="35" text-anchor="start" fill="#81c784">F</text><text class="label" x="108" y="88" text-anchor="start" fill="#64b5f6">L</text><text class="label" x="60" y="120" text-anchor="middle" fill="#ffd54f">A</text><text class="label" x="12" y="88" text-anchor="end" fill="#ce93d8">S</text><text class="label" x="12" y="35" text-anchor="end" fill="#ff8a65">Li</text>
+  </g>
+
+  <g transform="translate(220,290) scale(1.4)">
+    <text class="title" x="60" y="0" text-anchor="middle" fill="#fff">BSW</text>
+    <polygon class="ring" points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35"/>
+    <polygon class="ring" points="60,27 88.6,43.5 88.6,76.5 60,93 31.4,76.5 31.4,43.5"/>
+    <polygon class="ring" points="60,43 74.7,51.5 74.7,68.5 60,77 45.3,68.5 45.3,51.5"/>
+    <line class="axis" x1="60" y1="60" x2="60" y2="10"/><line class="axis" x1="60" y1="60" x2="103.3" y2="35"/><line class="axis" x1="60" y1="60" x2="103.3" y2="85"/><line class="axis" x1="60" y1="60" x2="60" y2="110"/><line class="axis" x1="60" y1="60" x2="16.7" y2="85"/><line class="axis" x1="60" y1="60" x2="16.7" y2="35"/>
+    <polygon points="60,10 103.3,35 103.3,85 60,93 31.4,76.5 31.4,43.5" fill="#b370b3" fill-opacity="0.4" stroke="#b370b3" stroke-width="1.2"/>
+    <text class="label" x="60" y="6" text-anchor="middle" fill="#e57373">C</text><text class="label" x="108" y="35" text-anchor="start" fill="#81c784">F</text><text class="label" x="108" y="88" text-anchor="start" fill="#64b5f6">L</text><text class="label" x="60" y="120" text-anchor="middle" fill="#ffd54f">A</text><text class="label" x="12" y="88" text-anchor="end" fill="#ce93d8">S</text><text class="label" x="12" y="35" text-anchor="end" fill="#ff8a65">Li</text>
+  </g>
+
+  <g transform="translate(400,290) scale(1.4)">
+    <text class="title" x="60" y="0" text-anchor="middle" fill="#fff">Linke</text>
+    <polygon class="ring" points="60,10 103.3,35 103.3,85 60,110 16.7,85 16.7,35"/>
+    <polygon class="ring" points="60,27 88.6,43.5 88.6,76.5 60,93 31.4,76.5 31.4,43.5"/>
+    <polygon class="ring" points="60,43 74.7,51.5 74.7,68.5 60,77 45.3,68.5 45.3,51.5"/>
+    <line class="axis" x1="60" y1="60" x2="60" y2="10"/><line class="axis" x1="60" y1="60" x2="103.3" y2="35"/><line class="axis" x1="60" y1="60" x2="103.3" y2="85"/><line class="axis" x1="60" y1="60" x2="60" y2="110"/><line class="axis" x1="60" y1="60" x2="16.7" y2="85"/><line class="axis" x1="60" y1="60" x2="16.7" y2="35"/>
+    <polygon points="60,10 103.3,35 74.7,68.5 60,77 45.3,68.5 31.4,43.5" fill="#be3075" fill-opacity="0.4" stroke="#be3075" stroke-width="1.2"/>
+    <text class="label" x="60" y="6" text-anchor="middle" fill="#e57373">C</text><text class="label" x="108" y="35" text-anchor="start" fill="#81c784">F</text><text class="label" x="108" y="88" text-anchor="start" fill="#64b5f6">L</text><text class="label" x="60" y="120" text-anchor="middle" fill="#ffd54f">A</text><text class="label" x="12" y="88" text-anchor="end" fill="#ce93d8">S</text><text class="label" x="12" y="35" text-anchor="end" fill="#ff8a65">Li</text>
+  </g>
+
+  <!-- Legende -->
+  <g transform="translate(600,310)">
+    <text class="title" x="0" y="0" fill="#fff">Achsen</text>
+    <g font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">
+      <text x="0" y="22" fill="#e57373">● C – Care</text>
+      <text x="0" y="40" fill="#81c784">● F – Fairness</text>
+      <text x="0" y="58" fill="#64b5f6">● L – Loyalty</text>
+      <text x="170" y="22" fill="#ffd54f">● A – Authority</text>
+      <text x="170" y="40" fill="#ce93d8">● S – Sanctity</text>
+      <text x="170" y="58" fill="#ff8a65">● Li – Liberty</text>
+    </g>
+  </g>
+</svg>
