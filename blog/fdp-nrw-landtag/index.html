@@ -449,6 +449,61 @@
       font-weight: 600;
     }
 
+    /* Tabs */
+    .tabs {
+      margin: 1.5rem 0 2.5rem;
+    }
+    .tab-bar {
+      display: flex;
+      border-bottom: 1px solid var(--border-2);
+      margin-bottom: 1.2rem;
+      gap: 0.25rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 0.75rem 1.1rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      letter-spacing: -0.005em;
+    }
+    .tab-btn:hover { color: #ddd; }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .tab-btn .tab-letter {
+      display: inline-block;
+      font-weight: 700;
+      margin-right: 0.3em;
+      opacity: 0.6;
+    }
+    .tab-btn.active .tab-letter { opacity: 1; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-intro {
+      font-size: 0.93rem;
+      color: #ccc;
+      margin-bottom: 1rem;
+    }
+
+    /* Random walk paths canvas */
+    canvas.paths {
+      height: 220px;
+    }
+
     footer.post-footer {
       margin-top: 4rem;
       padding-top: 2rem;
@@ -565,64 +620,11 @@
       <strong>3,31&nbsp;%</strong>.
     </p>
 
-    <h2>2. Das einfache Normalverteilungsmodell</h2>
-
+    <h2>2. Historische Kalibrierung</h2>
     <p>
-      Der naheliegende erste Ansatz: Umfragewert als Punktschätzer, Unsicherheit
-      als Normalverteilung. Die Einzugswahrscheinlichkeit ist dann einfach die
-      Wahrscheinlichkeit, dass das echte Ergebnis mindestens 5&nbsp;% beträgt.
-    </p>
-
-    <div class="formula">
-      P(X &ge; 5) = 1 − Φ((5 − μ) / σ)
-    </div>
-
-    <div class="widget">
-      <div class="widget-title">Modell A · Normalverteilung</div>
-      <div class="controls">
-        <div class="control">
-          <label>Umfrageschnitt μ <span class="ctl-val"><span id="a-mu-val">3,33</span>&#8239;%</span></label>
-          <input type="range" id="a-mu" min="1" max="8" step="0.05" value="3.33" />
-        </div>
-        <div class="control">
-          <label>Prognoseunsicherheit σ <span class="ctl-val"><span id="a-sig-val">2,0</span>&#8239;Pp.</span></label>
-          <input type="range" id="a-sig" min="0.5" max="4" step="0.1" value="2.0" />
-        </div>
-      </div>
-
-      <div class="live-result">
-        <div class="cell">
-          <div class="l">P(Einzug)</div>
-          <div class="v hero" id="a-prob">20,2&#8239;%</div>
-        </div>
-        <div class="cell">
-          <div class="l">Erwartung μ</div>
-          <div class="v" id="a-exp">3,33&#8239;%</div>
-        </div>
-        <div class="cell">
-          <div class="l">Rel. Zuwachs nötig</div>
-          <div class="v" id="a-need">+50&#8239;%</div>
-        </div>
-      </div>
-
-      <canvas id="canvas-a"></canvas>
-      <div class="hist-caption">
-        Normalverteilung des prognostizierten Ergebnisses. Grüne Fläche = Einzug ≥ 5&#8239;%.
-      </div>
-    </div>
-
-    <div class="callout">
-      Die Standardabweichung von 2&nbsp;Pp. ist willkürlich gewählt. Historisch
-      zeigen Umfragefehler zum Wahltag deutlich geringere Streuung &ndash; dafür
-      können Kampagnentrends über mehrere Monate hinweg sehr groß ausfallen.
-      Damit landen wir bei Modell B.
-    </div>
-
-    <h2>3. Historische Kalibrierung</h2>
-    <p>
-      Statt eine Streuung zu raten, kalibriere ich das Modell an sieben
-      historischen Wahlen: FDP-Umfragewerte etwa vier bis fünf Monate vor
-      der Wahl im Vergleich zum tatsächlichen Ergebnis.
+      Bevor es ans Modellieren geht, die Datenbasis: Sieben FDP-Landtagswahlen
+      mit Umfragewert etwa vier bis fünf Monate vor der Wahl im Vergleich zum
+      tatsächlichen Ergebnis.
     </p>
 
     <table>
@@ -646,65 +648,262 @@
     <p style="margin-top: 1.5rem;">
       Auffällig: Alle vier Wahlen seit 2025 gingen für die FDP gegenüber dem
       früheren Umfragestand verloren. NRW 2012 zeigt zwar, dass starke
-      Aufholjagden möglich sind &ndash; aber eben als Ausnahmefall.
+      Aufholjagden möglich sind &ndash; aber eben als Ausnahmefall. Die
+      Standardabweichung der absoluten Veränderungen (±&nbsp;3,5&nbsp;Pp.)
+      kalibriert die Volatilitätsannahmen in Modell&nbsp;C.
     </p>
 
-    <h2>4. Monte-Carlo-Simulation (interaktiv)</h2>
+    <h2>3. Vier Modelle im Vergleich</h2>
     <p>
-      Pro Simulationsdurchlauf:
+      Keine Einzelmethode kann die Wahrscheinlichkeit zuverlässig festnageln.
+      Statt dessen vier komplementäre Modelle &ndash; jedes mit anderen
+      Annahmen über Unsicherheit, Zeit und beobachtbare Treiber. Alle Parameter
+      sind in den Reitern direkt einstellbar.
     </p>
-    <ul>
-      <li>Ausgangsstimmenanteil ziehen aus N(3,31&nbsp;%, σ=0,5&nbsp;Pp.)</li>
-      <li>Historische Wahl per gewichtetem Losverfahren auswählen</li>
-      <li>Deren <strong>relative</strong> Stimmenveränderung auf den Ausgangswert anwenden</li>
-      <li>Prüfen, ob simuliertes Ergebnis ≥ 5&nbsp;%</li>
-    </ul>
 
-    <div class="widget">
-      <div class="widget-title">Modell B · Monte-Carlo</div>
-      <div class="controls">
-        <div class="control">
-          <label>Ausgangswert μ₀ <span class="ctl-val"><span id="b-mu-val">3,31</span>&#8239;%</span></label>
-          <input type="range" id="b-mu" min="1" max="8" step="0.05" value="3.31" />
+    <div class="tabs">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="a" role="tab"><span class="tab-letter">A</span>Normalverteilung</button>
+        <button class="tab-btn" data-tab="b" role="tab"><span class="tab-letter">B</span>Historisches Monte-Carlo</button>
+        <button class="tab-btn" data-tab="c" role="tab"><span class="tab-letter">C</span>Random Walk</button>
+        <button class="tab-btn" data-tab="d" role="tab"><span class="tab-letter">D</span>Erweitert: Bundestrend&nbsp;+&nbsp;Kompetenz</button>
+      </div>
+
+      <!-- MODELL A -->
+      <div class="tab-panel active" data-panel="a" role="tabpanel">
+        <p class="tab-intro">
+          Umfragewert als Punktschätzer, Unsicherheit als Normalverteilung.
+          Die Einzugswahrscheinlichkeit ist einfach die Fläche rechts der
+          5&#8239;%-Hürde.
+        </p>
+        <div class="formula">P(X &ge; 5) = 1 − Φ((5 − μ) / σ)</div>
+
+        <div class="widget">
+          <div class="widget-title">Modell A · Normalverteilung</div>
+          <div class="controls">
+            <div class="control">
+              <label>Umfrageschnitt μ <span class="ctl-val"><span id="a-mu-val">3,33</span>&#8239;%</span></label>
+              <input type="range" id="a-mu" min="1" max="8" step="0.05" value="3.33" />
+            </div>
+            <div class="control">
+              <label>Prognoseunsicherheit σ <span class="ctl-val"><span id="a-sig-val">2,0</span>&#8239;Pp.</span></label>
+              <input type="range" id="a-sig" min="0.5" max="4" step="0.1" value="2.0" />
+            </div>
+          </div>
+
+          <div class="live-result">
+            <div class="cell"><div class="l">P(Einzug)</div><div class="v hero" id="a-prob">20,2&#8239;%</div></div>
+            <div class="cell"><div class="l">Erwartung μ</div><div class="v" id="a-exp">3,33&#8239;%</div></div>
+            <div class="cell"><div class="l">Rel. Zuwachs nötig</div><div class="v" id="a-need">+50&#8239;%</div></div>
+          </div>
+
+          <canvas id="canvas-a"></canvas>
+          <div class="hist-caption">
+            Normalverteilung des prognostizierten Ergebnisses. Grüne Fläche = Einzug ≥ 5&#8239;%.
+          </div>
         </div>
-        <div class="control">
-          <label>Unsicherheit des Startwerts σ₀ <span class="ctl-val"><span id="b-sig-val">0,50</span>&#8239;Pp.</span></label>
-          <input type="range" id="b-sig" min="0.1" max="1.5" step="0.05" value="0.5" />
+
+        <div class="callout">
+          Die Standardabweichung ist willkürlich gewählt. Historisch zeigen
+          Umfragefehler zum Wahltag deutlich geringere Streuung &ndash; dafür
+          können Kampagnentrends über mehrere Monate sehr groß ausfallen.
+          Modell&nbsp;B und C kalibrieren diese Unsicherheit empirisch.
         </div>
-        <div class="control">
-          <label>Gewicht älterer NRW-Wahlen <span class="ctl-val"><span id="b-w-val">20</span>&#8239;%</span></label>
-          <input type="range" id="b-w" min="0" max="100" step="1" value="20" />
-        </div>
-        <div class="control">
-          <label>Anzahl Simulationen</label>
-          <div class="button-row">
-            <button class="btn" data-n="10000">10k</button>
-            <button class="btn active" data-n="100000">100k</button>
-            <button class="btn" data-n="1000000">1&nbsp;Mio.</button>
+      </div>
+
+      <!-- MODELL B -->
+      <div class="tab-panel" data-panel="b" role="tabpanel">
+        <p class="tab-intro">
+          Jeder Durchlauf wählt per gewichtetem Losverfahren eine historische
+          Wahl und überträgt deren <strong>relative</strong> Stimmenveränderung
+          auf den heutigen Ausgangswert. Die Intuition: „Wenn es laufen würde
+          wie damals, wo landen wir?&#8220;
+        </p>
+        <ul>
+          <li>Ausgangsstimmenanteil ziehen aus N(3,31&nbsp;%, σ=0,5&nbsp;Pp.)</li>
+          <li>Historische Wahl per gewichtetem Losverfahren auswählen</li>
+          <li>Deren <strong>relative</strong> Stimmenveränderung auf den Ausgangswert anwenden</li>
+          <li>Prüfen, ob simuliertes Ergebnis ≥ 5&nbsp;%</li>
+        </ul>
+
+        <div class="widget">
+          <div class="widget-title">Modell B · Historisches Monte-Carlo</div>
+          <div class="controls">
+            <div class="control">
+              <label>Ausgangswert μ₀ <span class="ctl-val"><span id="b-mu-val">3,31</span>&#8239;%</span></label>
+              <input type="range" id="b-mu" min="1" max="8" step="0.05" value="3.31" />
+            </div>
+            <div class="control">
+              <label>Unsicherheit des Startwerts σ₀ <span class="ctl-val"><span id="b-sig-val">0,50</span>&#8239;Pp.</span></label>
+              <input type="range" id="b-sig" min="0.1" max="1.5" step="0.05" value="0.5" />
+            </div>
+            <div class="control">
+              <label>Gewicht älterer NRW-Wahlen <span class="ctl-val"><span id="b-w-val">20</span>&#8239;%</span></label>
+              <input type="range" id="b-w" min="0" max="100" step="1" value="20" />
+            </div>
+            <div class="control">
+              <label>Anzahl Simulationen</label>
+              <div class="button-row">
+                <button class="btn" data-n="10000">10k</button>
+                <button class="btn active" data-n="100000">100k</button>
+                <button class="btn" data-n="1000000">1&nbsp;Mio.</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-result">
+            <div class="cell"><div class="l">P(Einzug ≥ 5&#8239;%)</div><div class="v hero" id="b-prob">10,6&#8239;%</div></div>
+            <div class="cell"><div class="l">Median-Ergebnis</div><div class="v" id="b-med">2,22&#8239;%</div></div>
+            <div class="cell"><div class="l">Erwartungswert</div><div class="v" id="b-exp">2,72&#8239;%</div></div>
+          </div>
+
+          <canvas id="canvas-b"></canvas>
+          <div class="hist-caption">
+            Histogramm der simulierten Wahlergebnisse. Gelbe Linie = 5&#8239;%-Hürde.
           </div>
         </div>
       </div>
 
-      <div class="live-result">
-        <div class="cell">
-          <div class="l">P(Einzug ≥ 5&#8239;%)</div>
-          <div class="v hero" id="b-prob">10,6&#8239;%</div>
+      <!-- MODELL C -->
+      <div class="tab-panel" data-panel="c" role="tabpanel">
+        <p class="tab-intro">
+          Der FDP-Stimmenanteil wird als <strong>Random Walk</strong> (Brownsche
+          Bewegung) über die verbleibenden 142&nbsp;Tage modelliert. An jedem
+          Tag verschiebt sich der Wert um eine zufällige Größe &ndash; plus
+          optionaler Drift. Die Tagesvolatilität ist aus der historischen
+          Streuung der 5-Monats-Veränderungen kalibriert
+          (σ<sub>142</sub> ≈ 3,5&nbsp;Pp. ⇒ σ<sub>Tag</sub> ≈ 0,29&nbsp;Pp.).
+        </p>
+        <div class="formula">
+          X<sub>t+1</sub> = X<sub>t</sub> + μ<sub>drift</sub> + σ<sub>Tag</sub> · ε&nbsp;&nbsp;&nbsp;(ε ~ N(0,1))
         </div>
-        <div class="cell">
-          <div class="l">Median-Ergebnis</div>
-          <div class="v" id="b-med">2,22&#8239;%</div>
+
+        <div class="widget">
+          <div class="widget-title">Modell C · Random Walk</div>
+          <div class="controls">
+            <div class="control">
+              <label>Startwert heute <span class="ctl-val"><span id="c-mu-val">3,31</span>&#8239;%</span></label>
+              <input type="range" id="c-mu" min="1" max="8" step="0.05" value="3.31" />
+            </div>
+            <div class="control">
+              <label>Tagesvolatilität σ<sub>Tag</sub> <span class="ctl-val"><span id="c-sig-val">0,29</span>&#8239;Pp.</span></label>
+              <input type="range" id="c-sig" min="0.05" max="0.6" step="0.01" value="0.29" />
+            </div>
+            <div class="control">
+              <label>Täglicher Drift <span class="ctl-val"><span id="c-drift-val">0,00</span>&#8239;Pp.</span></label>
+              <input type="range" id="c-drift" min="-0.03" max="0.03" step="0.001" value="0" />
+            </div>
+            <div class="control">
+              <label>Anzahl Pfade</label>
+              <div class="button-row">
+                <button class="btn" data-cn="5000">5k</button>
+                <button class="btn active" data-cn="50000">50k</button>
+                <button class="btn" data-cn="200000">200k</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-result">
+            <div class="cell"><div class="l">P(Einzug ≥ 5&#8239;%)</div><div class="v hero" id="c-prob">–</div></div>
+            <div class="cell"><div class="l">σ am Wahltag</div><div class="v" id="c-sig142">–</div></div>
+            <div class="cell"><div class="l">Erwartungswert</div><div class="v" id="c-exp">–</div></div>
+          </div>
+
+          <canvas id="canvas-c-paths" class="paths"></canvas>
+          <div class="hist-caption">
+            50 Beispielpfade. Gelbe Linie = 5&#8239;%-Hürde, grau gestrichelt = Startwert.
+          </div>
+
+          <canvas id="canvas-c-hist" style="margin-top: 0.8rem;"></canvas>
+          <div class="hist-caption">
+            Histogramm der Endwerte am Wahltag (alle Pfade).
+          </div>
         </div>
-        <div class="cell">
-          <div class="l">Erwartungswert</div>
-          <div class="v" id="b-exp">2,72&#8239;%</div>
+
+        <div class="callout">
+          Modell&nbsp;C ist &bdquo;richtungsneutral&#8220;: ohne Drift wandert
+          der Umfragewert mit gleicher Wahrscheinlichkeit nach oben oder unten.
+          Historische Drift seit&nbsp;2025 ist leicht <em>negativ</em>
+          (ca. −&#8239;0,01&nbsp;Pp./Tag) &ndash; mit diesem Drift fällt die
+          Wahrscheinlichkeit nochmals.
         </div>
       </div>
 
-      <canvas id="canvas-b"></canvas>
-      <div class="hist-caption">
-        Histogramm der simulierten Wahlergebnisse. Gelbe Linie = 5&#8239;%-Hürde.
+      <!-- MODELL D -->
+      <div class="tab-panel" data-panel="d" role="tabpanel">
+        <p class="tab-intro">
+          Modell&nbsp;D erweitert Modell&nbsp;C um drei beobachtbare Faktoren:
+          den <strong>Bundestrend der FDP</strong>, die
+          <strong>Kompetenzzuschreibung</strong> aus NRW-Umfragen und einen
+          direkten <strong>Wahlkampf-Impuls</strong>. Jeder Faktor verschiebt
+          den erwarteten Endwert, auf den sich der Random Walk zubewegt.
+        </p>
+        <div class="formula">
+          Shift = α<sub>B</sub>·(Bund − 4) + α<sub>K</sub>·(Komp − 12) + Impuls<br>
+          Drift<sub>Tag</sub> = Shift / 142&nbsp;Tage
+        </div>
+        <p class="footnote" style="margin-top:0.5rem;">
+          Elastizitäten: α<sub>B</sub> = 0,3&nbsp;Pp. pro Bundes-Pp. (grob aus
+          NRW&nbsp;2017/2022 geschätzt), α<sub>K</sub> = 0,05&nbsp;Pp. pro
+          Kompetenzpunkt. Beide Werte sind grobe Daumenregeln &ndash; nicht
+          regressionstechnisch abgesichert.
+        </p>
+
+        <div class="widget">
+          <div class="widget-title">Modell D · Erweitert</div>
+          <div class="controls">
+            <div class="control">
+              <label>Startwert heute <span class="ctl-val"><span id="d-mu-val">3,31</span>&#8239;%</span></label>
+              <input type="range" id="d-mu" min="1" max="8" step="0.05" value="3.31" />
+            </div>
+            <div class="control">
+              <label>FDP Bundestrend <span class="ctl-val"><span id="d-bund-val">4,0</span>&#8239;%</span></label>
+              <input type="range" id="d-bund" min="2" max="10" step="0.1" value="4.0" />
+            </div>
+            <div class="control">
+              <label>FDP Kompetenz-Index NRW <span class="ctl-val"><span id="d-komp-val">12</span></span></label>
+              <input type="range" id="d-komp" min="5" max="30" step="1" value="12" />
+            </div>
+            <div class="control">
+              <label>Wahlkampf-Impuls <span class="ctl-val"><span id="d-imp-val">0,00</span>&#8239;Pp.</span></label>
+              <input type="range" id="d-imp" min="-2" max="3" step="0.1" value="0" />
+            </div>
+            <div class="control">
+              <label>Tagesvolatilität σ<sub>Tag</sub> <span class="ctl-val"><span id="d-sig-val">0,29</span>&#8239;Pp.</span></label>
+              <input type="range" id="d-sig" min="0.05" max="0.6" step="0.01" value="0.29" />
+            </div>
+          </div>
+
+          <div class="live-result">
+            <div class="cell"><div class="l">P(Einzug ≥ 5&#8239;%)</div><div class="v hero" id="d-prob">–</div></div>
+            <div class="cell"><div class="l">Erwarteter Endwert</div><div class="v" id="d-exp">–</div></div>
+            <div class="cell"><div class="l">Gesamt-Shift</div><div class="v" id="d-shift">–</div></div>
+          </div>
+
+          <canvas id="canvas-d-paths" class="paths"></canvas>
+          <div class="hist-caption">
+            Pfade mit erwartetem Endwert = Start + Shift. Grün: erreicht ≥ 5&#8239;%.
+          </div>
+
+          <canvas id="canvas-d-hist" style="margin-top: 0.8rem;"></canvas>
+          <div class="hist-caption">
+            Histogramm der simulierten Endwerte am Wahltag.
+          </div>
+        </div>
+
+        <div class="callout">
+          Was die Faktoren bringen: FDP-Bundestrend derzeit bei ca. 4&nbsp;%;
+          die NRW-Kompetenzzuschreibung der FDP (Wirtschaft/Zukunft) liegt
+          laut Infratest dimap NRWTREND im niedrigen zweistelligen Bereich.
+          Beides beweglich &ndash; wer glaubt, die FDP erhole sich bundesweit
+          auf 6&#8239;% und steigere ihre Kompetenzwerte auf 18, erhält mit den
+          Default-Elastizitäten einen Shift von +0,9&nbsp;Pp.
+        </div>
       </div>
     </div>
+
+    <h3>Vergleich aller Modelle</h3>
+    <div class="scenarios" id="model-compare"></div>
 
     <h2>5. Sensitivitätsanalyse</h2>
     <p>
@@ -1114,15 +1313,271 @@ function runScenarios(){
   }
 }
 
+// ============================================================
+//  Modell C – Random Walk / Brownsche Bewegung
+// ============================================================
+const DAYS_TO_ELECTION = 142;
+
+const cMu    = document.getElementById('c-mu');
+const cSig   = document.getElementById('c-sig');
+const cDrift = document.getElementById('c-drift');
+const cMuVal    = document.getElementById('c-mu-val');
+const cSigVal   = document.getElementById('c-sig-val');
+const cDriftVal = document.getElementById('c-drift-val');
+const cProb   = document.getElementById('c-prob');
+const cSig142 = document.getElementById('c-sig142');
+const cExp    = document.getElementById('c-exp');
+const canvasCpaths = document.getElementById('canvas-c-paths');
+const canvasChist  = document.getElementById('canvas-c-hist');
+
+let N_PATHS = 50000;
+document.querySelectorAll('.btn[data-cn]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.btn[data-cn]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    N_PATHS = parseInt(btn.dataset.cn, 10);
+    scheduleRunC();
+  });
+});
+
+function runRW(mu0, sigDay, drift, nPaths, nDays, keepPathsCount){
+  const endVals = new Float32Array(nPaths);
+  const pathsKept = [];
+  let hits = 0, sum = 0;
+  for (let p=0; p<nPaths; p++){
+    let x = mu0;
+    const keepThis = pathsKept.length < keepPathsCount && Math.random() < (keepPathsCount / Math.max(nPaths,1)) * 1.3;
+    const path = keepThis ? new Float32Array(nDays+1) : null;
+    if (path) path[0] = x;
+    for (let d=0; d<nDays; d++){
+      x += drift + sigDay * randn();
+      if (x < 0) x = 0;
+      if (path) path[d+1] = x;
+    }
+    endVals[p] = x;
+    sum += x;
+    if (x >= 5) hits++;
+    if (path) pathsKept.push(path);
+  }
+  const sorted = Array.from(endVals).sort((a,b)=>a-b);
+  const median = sorted[Math.floor(nPaths/2)];
+  const stdEnd = Math.sqrt(nDays) * sigDay;
+  return { prob: hits/nPaths, exp: sum/nPaths, median, samples: sorted, paths: pathsKept, stdEnd };
+}
+
+function drawPaths(canvas, paths, mu0, nDays){
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w*dpr; canvas.height = h*dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,w,h);
+
+  const yMin = 0, yMax = 10;
+  const toX = t => 30 + (t/nDays) * (w - 40);
+  const toY = v => h - 30 - ((v - yMin)/(yMax - yMin)) * (h - 50);
+
+  // Grid
+  ctx.strokeStyle = '#1e1e1e'; ctx.lineWidth = 1;
+  ctx.fillStyle = '#666'; ctx.font = '11px -apple-system, sans-serif';
+  for (let g=0; g<=10; g+=2){
+    const gy = toY(g);
+    ctx.beginPath(); ctx.moveTo(30, gy); ctx.lineTo(w-10, gy); ctx.stroke();
+    ctx.fillText(g + ' %', 2, gy+4);
+  }
+  // X labels (days)
+  ctx.fillText('heute', 30, h-14);
+  ctx.fillText('Wahltag', w-55, h-14);
+
+  // 5% hurdle
+  ctx.beginPath();
+  ctx.moveTo(30, toY(5)); ctx.lineTo(w-10, toY(5));
+  ctx.strokeStyle = '#FFED00'; ctx.lineWidth = 1.5;
+  ctx.setLineDash([4,4]); ctx.stroke(); ctx.setLineDash([]);
+
+  // Start value line
+  ctx.beginPath();
+  ctx.moveTo(30, toY(mu0)); ctx.lineTo(w-10, toY(mu0));
+  ctx.strokeStyle = '#444'; ctx.lineWidth = 1;
+  ctx.setLineDash([2,3]); ctx.stroke(); ctx.setLineDash([]);
+
+  // Paths
+  for (let i=0; i<paths.length; i++){
+    const path = paths[i];
+    const finalVal = path[path.length-1];
+    ctx.strokeStyle = finalVal >= 5 ? 'rgba(129,199,132,0.55)' : 'rgba(180,180,180,0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let d=0; d<=nDays; d++){
+      const x = toX(d), y = toY(path[d]);
+      if (d===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+}
+
+let runTokenC = 0;
+function scheduleRunC(){
+  const myToken = ++runTokenC;
+  cProb.style.opacity = '0.5';
+  setTimeout(() => {
+    if (myToken !== runTokenC) return;
+    runC();
+    cProb.style.opacity = '1';
+  }, 10);
+}
+
+function runC(){
+  const mu    = parseFloat(cMu.value);
+  const sig   = parseFloat(cSig.value);
+  const drift = parseFloat(cDrift.value);
+  cMuVal.textContent    = mu.toFixed(2).replace('.', ',');
+  cSigVal.textContent   = sig.toFixed(2).replace('.', ',');
+  cDriftVal.textContent = drift.toFixed(3).replace('.', ',');
+
+  const r = runRW(mu, sig, drift, N_PATHS, DAYS_TO_ELECTION, 50);
+  cProb.textContent   = (r.prob*100).toFixed(1).replace('.', ',') + ' %';
+  cSig142.textContent = r.stdEnd.toFixed(2).replace('.', ',') + ' Pp.';
+  cExp.textContent    = r.exp.toFixed(2).replace('.', ',') + ' %';
+  drawPaths(canvasCpaths, r.paths, mu, DAYS_TO_ELECTION);
+  drawHistogram(canvasChist, r.samples);
+}
+
+cMu.addEventListener('input', scheduleRunC);
+cSig.addEventListener('input', scheduleRunC);
+cDrift.addEventListener('input', scheduleRunC);
+
+// ============================================================
+//  Modell D – Erweitert: Bundestrend + Kompetenz + Impuls
+// ============================================================
+const ALPHA_BUND = 0.3;   // Pp per federal Pp
+const ALPHA_KOMP = 0.05;  // Pp per competence point
+const BUND_BASE  = 4.0;
+const KOMP_BASE  = 12;
+
+const dMu   = document.getElementById('d-mu');
+const dBund = document.getElementById('d-bund');
+const dKomp = document.getElementById('d-komp');
+const dImp  = document.getElementById('d-imp');
+const dSig  = document.getElementById('d-sig');
+const dMuVal   = document.getElementById('d-mu-val');
+const dBundVal = document.getElementById('d-bund-val');
+const dKompVal = document.getElementById('d-komp-val');
+const dImpVal  = document.getElementById('d-imp-val');
+const dSigVal  = document.getElementById('d-sig-val');
+const dProb  = document.getElementById('d-prob');
+const dExp   = document.getElementById('d-exp');
+const dShift = document.getElementById('d-shift');
+const canvasDpaths = document.getElementById('canvas-d-paths');
+const canvasDhist  = document.getElementById('canvas-d-hist');
+
+function computeShiftD(bund, komp, imp){
+  return ALPHA_BUND * (bund - BUND_BASE) + ALPHA_KOMP * (komp - KOMP_BASE) + imp;
+}
+
+let runTokenD = 0;
+function scheduleRunD(){
+  const myToken = ++runTokenD;
+  dProb.style.opacity = '0.5';
+  setTimeout(() => {
+    if (myToken !== runTokenD) return;
+    runD();
+    dProb.style.opacity = '1';
+  }, 10);
+}
+
+function runD(){
+  const mu   = parseFloat(dMu.value);
+  const bund = parseFloat(dBund.value);
+  const komp = parseFloat(dKomp.value);
+  const imp  = parseFloat(dImp.value);
+  const sig  = parseFloat(dSig.value);
+  dMuVal.textContent   = mu.toFixed(2).replace('.', ',');
+  dBundVal.textContent = bund.toFixed(1).replace('.', ',');
+  dKompVal.textContent = komp.toFixed(0);
+  dImpVal.textContent  = imp.toFixed(2).replace('.', ',');
+  dSigVal.textContent  = sig.toFixed(2).replace('.', ',');
+
+  const shift = computeShiftD(bund, komp, imp);
+  const drift = shift / DAYS_TO_ELECTION;
+
+  const r = runRW(mu, sig, drift, 50000, DAYS_TO_ELECTION, 50);
+  dProb.textContent  = (r.prob*100).toFixed(1).replace('.', ',') + ' %';
+  dExp.textContent   = r.exp.toFixed(2).replace('.', ',') + ' %';
+  dShift.textContent = (shift>=0?'+':'') + shift.toFixed(2).replace('.', ',') + ' Pp.';
+  drawPaths(canvasDpaths, r.paths, mu, DAYS_TO_ELECTION);
+  drawHistogram(canvasDhist, r.samples);
+}
+
+dMu.addEventListener('input', scheduleRunD);
+dBund.addEventListener('input', scheduleRunD);
+dKomp.addEventListener('input', scheduleRunD);
+dImp.addEventListener('input', scheduleRunD);
+dSig.addEventListener('input', scheduleRunD);
+
+// ============================================================
+//  Tabs
+// ============================================================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
+    // Trigger a re-render for the newly visible tab's canvases (they size from clientWidth)
+    if (tab === 'a') renderA();
+    if (tab === 'b') scheduleRun();
+    if (tab === 'c') scheduleRunC();
+    if (tab === 'd') scheduleRunD();
+  });
+});
+
+// ============================================================
+//  Modellvergleich
+// ============================================================
+function renderModelCompare(){
+  const container = document.getElementById('model-compare');
+  if (!container) return;
+  container.innerHTML = '';
+  // Model A at default
+  const pA = 1 - normCdf(5, 3.33, 2.0);
+  // Model B at default
+  const rB = runMC(3.31, 0.5, 0.2, 50000);
+  // Model C at default
+  const rC = runRW(3.31, 0.29, 0, 50000, DAYS_TO_ELECTION, 0);
+  // Model D at default
+  const rD = runRW(3.31, 0.29, computeShiftD(BUND_BASE, KOMP_BASE, 0) / DAYS_TO_ELECTION, 50000, DAYS_TO_ELECTION, 0);
+  const defs = [
+    { n: 'A · Normalverteilung', p: pA, d: 'μ=3,33 %, σ=2 Pp.' },
+    { n: 'B · Historisches MC',  p: rB.prob, d: '20 % Gewicht alte NRW-Wahlen' },
+    { n: 'C · Random Walk',      p: rC.prob, d: 'σ_Tag=0,29 Pp., Drift 0' },
+    { n: 'D · Erweitert',        p: rD.prob, d: 'Bund 4 %, Komp 12, Impuls 0' },
+  ];
+  for (const s of defs){
+    const el = document.createElement('div');
+    el.className = 'scen';
+    el.innerHTML =
+      `<div class="n">${s.n}</div>
+       <div class="v" style="color:${s.p>=0.2?'var(--good)':s.p>=0.1?'var(--warn)':'var(--bad)'}">
+         ${(s.p*100).toFixed(1).replace('.',',')} %
+       </div>
+       <div class="d">${s.d}</div>`;
+    container.appendChild(el);
+  }
+}
+
 // Initial renders
 renderA();
 runB();
+runC();
+runD();
 runScenarios();
+renderModelCompare();
 
 window.addEventListener('resize', () => {
   renderA();
-  // Redraw latest histogram samples (coarse cache via last state)
   runB();
+  runC();
+  runD();
 });
 </script>
 </body>
