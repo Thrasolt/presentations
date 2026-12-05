@@ -2,15 +2,15 @@ import { defineConfig } from 'vite'
 import { resolve } from 'path'
 import { readdirSync, existsSync } from 'fs'
 
-function getTalkEntries() {
-  const talksDir = resolve(__dirname, 'talks')
-  if (!existsSync(talksDir)) return {}
+function getSubdirEntries(subdir) {
+  const dir = resolve(__dirname, subdir)
+  if (!existsSync(dir)) return {}
 
   const entries = {}
-  for (const talk of readdirSync(talksDir)) {
-    const indexPath = resolve(talksDir, talk, 'index.html')
+  for (const name of readdirSync(dir)) {
+    const indexPath = resolve(dir, name, 'index.html')
     if (existsSync(indexPath)) {
-      entries[`talks/${talk}/index`] = indexPath
+      entries[`${subdir}/${name}/index`] = indexPath
     }
   }
   return entries
@@ -24,7 +24,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        ...getTalkEntries(),
+        ...getSubdirEntries('talks'),
+        ...getSubdirEntries('blog'),
       },
     },
   },
