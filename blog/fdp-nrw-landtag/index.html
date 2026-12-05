@@ -335,6 +335,80 @@
       border-left-color: var(--bad);
     }
 
+    /* Aggregator comparison */
+    .aggregators {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .agg-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .agg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .agg-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0.6rem 0.8rem;
+      border-left: 2px solid var(--border-2);
+    }
+    .agg-cell .aV {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ddd;
+      font-variant-numeric: tabular-nums;
+    }
+    .agg-cell .aL {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .agg-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    @media (max-width: 640px) {
+      .agg-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+
+    .footnote {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 0.3rem;
+    }
+    sup.fn {
+      color: var(--accent);
+      font-size: 0.72em;
+      font-weight: 600;
+      cursor: help;
+    }
+
+    .source-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .source-list li {
+      padding: 0.3rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .source-list a { color: var(--muted); border-bottom: 1px dotted var(--border-2); text-decoration: none; }
+    .source-list a:hover { color: #fff; border-color: var(--muted); }
+
     .formula {
       font-family: 'SF Mono', 'Courier New', monospace;
       background: #121212;
@@ -386,12 +460,27 @@
     footer.post-footer a:hover { color: #fff; }
 
     @media (max-width: 640px) {
+      body { font-size: 16px; }
       h1 { font-size: 1.9rem; }
+      h2 { font-size: 1.3rem; }
       .hero-metric { grid-template-columns: 1fr; padding: 1.5rem; }
       .hero-metric .value { font-size: 2.2rem; }
-      .live-result { grid-template-columns: 1fr; }
-      .histbar { grid-template-columns: 120px 1fr 55px; font-size: 0.82rem; }
+      .live-result { grid-template-columns: 1fr; gap: 0.6rem; padding: 1rem; }
+      .live-result .cell .v { font-size: 1.35rem; }
+      .live-result .cell .v.hero { font-size: 1.7rem; }
+      .histbar { grid-template-columns: 100px 1fr 52px; font-size: 0.78rem; gap: 0.5rem; }
       article { padding: 4rem 1rem 4rem; }
+      .widget { padding: 1.1rem; }
+      .widget-title { font-size: 0.72rem; }
+      table { font-size: 0.82rem; table-layout: fixed; width: 100%; }
+      th, td { padding: 0.45rem 0.35rem; overflow-wrap: anywhere; }
+      th:first-child, td:first-child { padding-left: 0; }
+      th:last-child, td:last-child { padding-right: 0; }
+      .aggregators { padding: 1rem 1.1rem; }
+      .agg-cell { padding: 0.5rem 0.6rem; }
+      .btn { padding: 0.4rem 0.7rem; font-size: 0.8rem; }
+      canvas { height: 220px; }
+      .footnote { font-size: 0.76rem; }
     }
   </style>
 </head>
@@ -421,6 +510,16 @@
         <div class="value">3,31&#8239;%</div>
         <div class="sub">Zeitgewichtet · 3 Institute · Halbwertszeit 60&nbsp;Tage</div>
       </div>
+    </div>
+
+    <div class="aggregators">
+      <div class="agg-title">Vergleich mit anderen Aggregatoren (Stand Nov. 2026)</div>
+      <div class="agg-row">
+        <div class="agg-cell"><span class="aV">3,31&#8239;%</span><span class="aL">Eigener Schnitt<br>(3 Institute, zeitgewichtet)</span></div>
+        <div class="agg-cell"><span class="aV">3,6&#8239;%</span><span class="aL">PolitFacts<br>Wahlprognose</span></div>
+        <div class="agg-cell"><span class="aV">3,8&#8239;%</span><span class="aL">PolitPro<br>Wahltrend</span></div>
+      </div>
+      <div class="agg-note">Alle drei liegen deutlich unter 5&#8239;%. Keine Methode zeigt derzeit einen Trend zum Einzug.</div>
     </div>
 
     <p>
@@ -536,6 +635,12 @@
       <tbody id="hist-table"></tbody>
     </table>
 
+    <p class="footnote">
+      <sup class="fn">①</sup> NRW-2012-Umfragewert nur grob dokumentiert &ndash; die FDP lag im Winter 2011/12 je nach Institut zwischen 2 und 5&nbsp;%.
+      <br><sup class="fn">②</sup> Baden-Württemberg 2026: exakter FDP-Prozentwert nicht in allen Quellen eindeutig; das Ausscheiden ist amtlich bestätigt.
+      <br><sup class="fn">③</sup> Sachsen-Anhalt 2026: Quellen nennen zwischen 2,0 und 2,6&nbsp;% &ndash; wir verwenden die am häufigsten zitierten 2,6&nbsp;%.
+    </p>
+
     <div class="histbar-list" id="hist-bars"></div>
 
     <p style="margin-top: 1.5rem;">
@@ -637,14 +742,28 @@
       <strong>25&ndash;30&nbsp;%</strong> (optimistisch).
     </p>
     <p>
-      Die FDP braucht keinen durchschnittlichen Wahlkampf. Sie braucht eine
-      überdurchschnittlich starke Trendwende.
+      Spitzenkandidat Henning Höne hat laut Infratest-dimap-NRW-Trend November 2026
+      einen Bekanntheitsgrad von nur rund 8&ndash;13&nbsp;%. Die FDP braucht
+      keinen durchschnittlichen Wahlkampf. Sie braucht eine überdurchschnittlich
+      starke Trendwende.
     </p>
 
+    <h2>Quellen</h2>
+    <ul class="source-list">
+      <li>Umfragen NRW: <a href="https://www.wahlrecht.de/umfragen/landtage/nordrhein-westfalen.htm" target="_blank" rel="noopener">wahlrecht.de</a>, <a href="https://dawum.de/Nordrhein-Westfalen/" target="_blank" rel="noopener">dawum.de</a></li>
+      <li>NRWTREND November 2026: <a href="https://www.infratest-dimap.de/umfragen-analysen/bundeslaender/nordrhein-westfalen/laendertrend/2026/november/" target="_blank" rel="noopener">Infratest dimap</a></li>
+      <li>Aggregatoren: <a href="https://politfacts.de/prognosen/wahlprognose-nordrhein-westfalen-2027" target="_blank" rel="noopener">PolitFacts</a>, PolitPro Wahltrend</li>
+      <li>Wahltermin 25.&nbsp;April 2027: <a href="https://www.land.nrw/pressemitteilung/kabinett-setzt-landtagswahl-2027-auf-den-25-april-fest" target="_blank" rel="noopener">Kabinettsbeschluss NRW</a></li>
+      <li>Hamburg-Wahl 2025: <a href="https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/presseservice/pressemeldungen/amtliches-endergebnis-der-buergerschaftswahl-2025-festgestellt-1039904" target="_blank" rel="noopener">amtliches Endergebnis</a></li>
+      <li>BW-Wahl 2026: <a href="https://im.baden-wuerttemberg.de/de/service/presse-und-oeffentlichkeitsarbeit/pressemitteilung/pid/endgueltiges-landesergebnis-der-landtagswahl-2026-festgestellt" target="_blank" rel="noopener">Landeswahlausschuss BW</a>, <a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/575886/landtagswahl-baden-wuerttemberg-2026-gruene-mit-den-meisten-stimmen/" target="_blank" rel="noopener">bpb</a></li>
+      <li>RP-Wahl 2026: <a href="https://www.zdfheute.de/politik/deutschland/landtagswahl-rheinland-pfalz-rlp-schweitzer-schnieder-liveticker-100.html" target="_blank" rel="noopener">ZDFheute</a></li>
+      <li>SA-Wahl 2026: <a href="https://www.kas.de/documents/d/guest/wahlanalyse-der-landtagswahl-in-sachsen-anhalt-am-6-september-2026" target="_blank" rel="noopener">KAS-Wahlanalyse</a></li>
+      <li>NRW-Wahlen 2012/2017/2022 Ergebnisse: <a href="https://wahlergebnisse.nrw/" target="_blank" rel="noopener">wahlergebnisse.nrw</a>, <a href="https://de.wikipedia.org/wiki/Wahl_zum_19._Landtag_Nordrhein-Westfalen" target="_blank" rel="noopener">Wikipedia</a></li>
+    </ul>
+
     <footer class="post-footer">
-      Alle Berechnungen laufen client-seitig in JavaScript. Quellen: <a href="https://www.wahlrecht.de" target="_blank" rel="noopener">wahlrecht.de</a>,
-      <a href="https://www.infratest-dimap.de" target="_blank" rel="noopener">Infratest dimap</a>,
-      Statistische Landesämter. Verwandt: <a href="../mft-und-die-zukunft-der-liberalen/index.html">MFT und die Zukunft der Liberalen</a>.
+      Alle Berechnungen laufen client-seitig in JavaScript &ndash; vollständig
+      auditierbar im Seitenquelltext. Verwandt: <a href="../mft-und-die-zukunft-der-liberalen/index.html">MFT und die Zukunft der Liberalen</a>.
     </footer>
   </article>
 
