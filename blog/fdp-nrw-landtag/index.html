@@ -638,7 +638,7 @@
         und historischer Wahlkampfentwicklungen. Alle Annahmen lassen sich
         direkt auf der Seite verändern.
       </p>
-      <div class="meta">Stand: 4. Dezember 2026 · Wahltag: 25. April 2027 · 142 Tage bis zur Wahl</div>
+      <div class="meta">Stand: 9. Dezember 2026 · Wahltag: 25. April 2027 · 137 Tage bis zur Wahl</div>
     </header>
 
     <div class="hero-metric">
@@ -841,7 +841,7 @@
       <div class="hist-caption" id="main-caption">Histogramm der simulierten Wahlergebnisse. Gelbe Linie = 5&#8239;%-Hürde.</div>
 
       <canvas id="canvas-main-aux" class="paths" style="margin-top:0.8rem; display:none;"></canvas>
-      <div class="hist-caption" id="main-caption-aux" style="display:none;">50 Beispielpfade über die 142 Tage. Grün: erreicht ≥ 5&#8239;%.</div>
+      <div class="hist-caption" id="main-caption-aux" style="display:none;">50 Beispielpfade über die 137 Tage. Grün: erreicht ≥ 5&#8239;%.</div>
     </div>
 
 
@@ -881,7 +881,8 @@
       <strong>25&ndash;30&nbsp;%</strong> (optimistisch).
     </p>
     <p>
-      Spitzenkandidat Henning Höne hat laut Infratest-dimap-NRW-Trend November 2026
+      Spitzenkandidat Henning Höne &ndash; auf dem Landesparteitag am 6. Dezember
+      2026 offiziell nominiert &ndash; hat laut Infratest-dimap-NRW-Trend November 2026
       einen Bekanntheitsgrad von nur rund 8&ndash;13&nbsp;%. Die FDP braucht
       keinen durchschnittlichen Wahlkampf. Sie braucht eine überdurchschnittlich
       starke Trendwende.
@@ -1174,7 +1175,7 @@ function runScenarios(){
 // ============================================================
 //  Modell C – Random Walk / Brownsche Bewegung
 // ============================================================
-const DAYS_TO_ELECTION = 142;
+const DAYS_TO_ELECTION = 137;
 
 function runRW(mu0, sigDay, drift, nPaths, nDays, keepPathsCount){
   const endVals = new Float32Array(nPaths);
@@ -1287,7 +1288,7 @@ const MODEL_META = {
   B: { title: 'Modell B · Historisches Monte-Carlo',
        intro: 'Jeder Durchlauf wählt per gewichtetem Losverfahren eine historische Wahl und überträgt deren relative Stimmenveränderung.' },
   C: { title: 'Modell C · Random Walk',
-       intro: 'FDP-Anteil als Brownsche Bewegung über 142 Tage. Tagesvolatilität aus historischer Streuung kalibriert.' },
+       intro: 'FDP-Anteil als Brownsche Bewegung über 137 Tage. Tagesvolatilität aus historischer Streuung kalibriert.' },
 };
 
 // Which controls each (model, data) combination needs
@@ -1443,7 +1444,7 @@ function renderMain(){
     mL2.textContent = 'σ am Wahltag';     mM2.textContent = r.stdEnd.toFixed(2).replace('.', ',') + ' Pp.';
     mL3.textContent = 'Erwartungswert';   mM3.textContent = fmtPct2S(r.exp);
     drawPaths(canvasMain, r.paths, mu, DAYS_TO_ELECTION);
-    mainCaption.textContent = '50 Beispielpfade über die 142 Tage. Grün: erreicht ≥ 5 %.';
+    mainCaption.textContent = '50 Beispielpfade über die 137 Tage. Grün: erreicht ≥ 5 %.';
     drawHistogram(canvasAux, r.samples);
     mainCaptionAux.textContent = 'Histogramm der Endwerte am Wahltag.';
     auxVisible = true;
