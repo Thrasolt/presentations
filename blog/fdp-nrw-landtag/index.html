@@ -452,9 +452,11 @@
     /* Pickers (Modell + Datenbasis) */
     .pickers {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1rem;
       margin: 1.5rem 0 1.2rem;
     }
+    .picker-group { min-width: 0; }
     .picker-group .picker-label {
       font-size: 0.72rem;
       letter-spacing: 0.1em;
