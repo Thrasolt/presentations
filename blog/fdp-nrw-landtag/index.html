@@ -640,7 +640,7 @@
         und historischer Wahlkampfentwicklungen. Alle Annahmen lassen sich
         direkt auf der Seite verändern.
       </p>
-      <div class="meta">Stand: 9. Dezember 2026 · Wahltag: 25. April 2027 · 137 Tage bis zur Wahl</div>
+      <div class="meta">Stand: 15. Dezember 2026 · Wahltag: 25. April 2027 · 131 Tage bis zur Wahl</div>
     </header>
 
     <div class="hero-metric">
@@ -819,8 +819,8 @@
 
         <!-- Erweiterte Datenbasis -->
         <div class="control" data-slot="bund">
-          <label>FDP Bundestrend <span class="ctl-val"><span id="m-bund-val">4,0</span>&#8239;%</span></label>
-          <input type="range" id="m-bund" min="2" max="10" step="0.1" value="4.0" />
+          <label>FDP Bundestrend <span class="ctl-val"><span id="m-bund-val">3,7</span>&#8239;%</span></label>
+          <input type="range" id="m-bund" min="2" max="10" step="0.1" value="3.7" />
         </div>
         <div class="control" data-slot="komp">
           <label>FDP Kompetenz-Index NRW <span class="ctl-val"><span id="m-komp-val">12</span></span></label>
@@ -858,7 +858,7 @@
       <div class="hist-caption" id="main-caption">Histogramm der simulierten Wahlergebnisse. Gelbe Linie = 5&#8239;%-Hürde.</div>
 
       <canvas id="canvas-main-aux" class="paths" style="margin-top:0.8rem; display:none;"></canvas>
-      <div class="hist-caption" id="main-caption-aux" style="display:none;">50 Beispielpfade über die 137 Tage. Grün: erreicht ≥ 5&#8239;%.</div>
+      <div class="hist-caption" id="main-caption-aux" style="display:none;">50 Beispielpfade über die 131 Tage. Grün: erreicht ≥ 5&#8239;%.</div>
     </div>
 
 
@@ -1193,7 +1193,7 @@ function runScenarios(){
 // ============================================================
 //  Modell C – Random Walk / Brownsche Bewegung
 // ============================================================
-const DAYS_TO_ELECTION = 137;
+const DAYS_TO_ELECTION = 131;
 
 function runRW(mu0, sigDay, drift, nPaths, nDays, keepPathsCount){
   const endVals = new Float32Array(nPaths);
@@ -1279,7 +1279,7 @@ function drawPaths(canvas, paths, mu0, nDays){
 const ALPHA_BUND = 0.3;   // Pp per federal Pp
 const ALPHA_KOMP = 0.05;  // Pp per competence point
 const ALPHA_STIM = 0.20;  // Pp per mood-vs-projection Pp
-const BUND_BASE  = 4.0;
+const BUND_BASE  = 3.7;
 const KOMP_BASE  = 12;
 const STIM_BASE  = 3.0;   // current FDP Politbarometer-Stimmung Dez. 2026
 
@@ -1312,7 +1312,7 @@ const MODEL_META = {
   B: { title: 'Modell B · Historisches Monte-Carlo',
        intro: 'Jeder Durchlauf wählt per gewichtetem Losverfahren eine historische Wahl und überträgt deren relative Stimmenveränderung.' },
   C: { title: 'Modell C · Random Walk',
-       intro: 'FDP-Anteil als Brownsche Bewegung über 137 Tage. Tagesvolatilität aus historischer Streuung kalibriert.' },
+       intro: 'FDP-Anteil als Brownsche Bewegung über 131 Tage. Tagesvolatilität aus historischer Streuung kalibriert.' },
 };
 
 // Which controls each (model, data) combination needs
@@ -1401,7 +1401,7 @@ function updateDataCard(){
     const shift = state.data === 'stim'
       ? computeShiftStim(bund, komp, imp, stim)
       : computeShiftD(bund, komp, imp);
-    items.push(`<li><strong>${bund.toFixed(1).replace('.',',')} %</strong> FDP-Bundestrend <span class="dc-src">(aktuell ca. 4 %, Elastizität α_B=0,3)</span></li>`);
+    items.push(`<li><strong>${bund.toFixed(1).replace('.',',')} %</strong> FDP-Bundestrend <span class="dc-src">(Instituts-Schnitt 15.12.2026: ca. 3,7 %; INSA 13.12. 3,0, Forsa 8.12. 4,0; Elastizität α_B=0,3)</span></li>`);
     items.push(`<li><strong>${komp.toFixed(0)}</strong> FDP-Kompetenz-Index NRW <span class="dc-src">(Infratest dimap NRWTREND, Elastizität α_K=0,05)</span></li>`);
     if (Math.abs(imp) > 0.001) {
       items.push(`<li><strong>${(imp>=0?'+':'') + imp.toFixed(2).replace('.',',')} Pp.</strong> Wahlkampf-Impuls <span class="dc-src">(freie Annahme)</span></li>`);
@@ -1487,7 +1487,7 @@ function renderMain(){
     mL2.textContent = 'σ am Wahltag';     mM2.textContent = r.stdEnd.toFixed(2).replace('.', ',') + ' Pp.';
     mL3.textContent = 'Erwartungswert';   mM3.textContent = fmtPct2S(r.exp);
     drawPaths(canvasMain, r.paths, mu, DAYS_TO_ELECTION);
-    mainCaption.textContent = '50 Beispielpfade über die 137 Tage. Grün: erreicht ≥ 5 %.';
+    mainCaption.textContent = '50 Beispielpfade über die 131 Tage. Grün: erreicht ≥ 5 %.';
     drawHistogram(canvasAux, r.samples);
     mainCaptionAux.textContent = 'Histogramm der Endwerte am Wahltag.';
     auxVisible = true;
