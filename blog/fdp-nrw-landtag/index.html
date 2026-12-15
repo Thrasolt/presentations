@@ -833,8 +833,10 @@
 
         <!-- Stimmungs-Datenbasis -->
         <div class="control" data-slot="stim">
-          <label>Politische Stimmung FDP (bundesweit) <span class="ctl-val"><span id="m-stim-val">3,0</span>&#8239;%</span></label>
-          <input type="range" id="m-stim" min="1" max="8" step="0.1" value="3.0" />
+          <label>Politische Stimmung FDP (bundesweit) <span class="ctl-val"><span id="m-stim-val">3,3</span>&#8239;%</span></label>
+          <input type="range" id="m-stim" min="1" max="8" step="0.1" value="3.3" />
+          <canvas id="stim-chart" width="300" height="80" style="width:100%;height:80px;margin-top:0.5rem;"></canvas>
+          <div class="hist-caption" style="margin-top:0.3rem;">Politbarometer-Stimmung FDP, 2024–2026 (50 Erhebungen). Gelb: aktueller Slider-Wert.</div>
         </div>
 
         <!-- Anzahl Simulationen -->
@@ -1220,6 +1222,64 @@ function runRW(mu0, sigDay, drift, nPaths, nDays, keepPathsCount){
   return { prob: hits/nPaths, exp: sum/nPaths, median, samples: sorted, paths: pathsKept, stdEnd };
 }
 
+function drawStimSeries(canvas, series, mean, std, current){
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w*dpr; canvas.height = h*dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,w,h);
+
+  const vals = series.map(r => r[1]);
+  const vMin = 1, vMax = 6;
+  const padL = 24, padR = 8, padT = 6, padB = 16;
+  const toX = i => padL + (i/(vals.length-1)) * (w - padL - padR);
+  const toY = v => padT + (1 - (v - vMin)/(vMax - vMin)) * (h - padT - padB);
+
+  // Baseline band (mean ± std)
+  ctx.fillStyle = 'rgba(255,237,0,0.07)';
+  ctx.fillRect(padL, toY(mean+std), w-padL-padR, toY(mean-std)-toY(mean+std));
+
+  // Mean line
+  ctx.beginPath();
+  ctx.moveTo(padL, toY(mean)); ctx.lineTo(w-padR, toY(mean));
+  ctx.strokeStyle = 'rgba(255,237,0,0.45)'; ctx.lineWidth = 1;
+  ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
+
+  // 5% hurdle
+  ctx.beginPath();
+  ctx.moveTo(padL, toY(5)); ctx.lineTo(w-padR, toY(5));
+  ctx.strokeStyle = 'rgba(129,199,132,0.5)'; ctx.lineWidth = 1;
+  ctx.setLineDash([2,4]); ctx.stroke(); ctx.setLineDash([]);
+
+  // Time series polyline
+  ctx.beginPath();
+  for (let i=0; i<vals.length; i++){
+    const x = toX(i), y = toY(vals[i]);
+    if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle = '#ddd'; ctx.lineWidth = 1.2; ctx.stroke();
+
+  // Points
+  ctx.fillStyle = '#ddd';
+  for (let i=0; i<vals.length; i++){
+    ctx.beginPath(); ctx.arc(toX(i), toY(vals[i]), 1.5, 0, 2*Math.PI); ctx.fill();
+  }
+
+  // Current slider value as horizontal yellow line
+  ctx.beginPath();
+  ctx.moveTo(padL, toY(current)); ctx.lineTo(w-padR, toY(current));
+  ctx.strokeStyle = '#FFED00'; ctx.lineWidth = 1.5; ctx.stroke();
+
+  // Axis labels
+  ctx.fillStyle = '#888'; ctx.font = '10px -apple-system, sans-serif';
+  [2,3,4,5].forEach(y => ctx.fillText(y + '%', 2, toY(y)+3));
+  ctx.fillText(series[0][0].slice(0,7), padL, h-3);
+  ctx.textAlign = 'right';
+  ctx.fillText(series[series.length-1][0].slice(0,7), w-padR, h-3);
+  ctx.textAlign = 'left';
+}
+
 function drawPaths(canvas, paths, mu0, nDays){
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -1278,10 +1338,28 @@ function drawPaths(canvas, paths, mu0, nDays){
 // ============================================================
 const ALPHA_BUND = 0.3;   // Pp per federal Pp
 const ALPHA_KOMP = 0.05;  // Pp per competence point
-const ALPHA_STIM = 0.20;  // Pp per mood-vs-projection Pp
+const ALPHA_STIM = 0.20;  // Pp per mood-vs-mean Pp
 const BUND_BASE  = 3.7;
 const KOMP_BASE  = 12;
-const STIM_BASE  = 3.0;   // current FDP Politbarometer-Stimmung Dez. 2026
+
+// Politbarometer-Stimmung FDP, FGW (Rohdaten, nur gewichtet, nicht projiziert).
+// Quelle: wahlrecht.de/umfragen/politbarometer/stimmung.htm, abgerufen 15.12.2026.
+const STIM_SERIES = [
+  ['2024-01-12',4],['2024-02-02',4],['2024-02-23',4],['2024-03-08',3],['2024-03-22',4],
+  ['2024-04-12',4],['2024-04-26',4],['2024-05-17',5],['2024-06-13',4],['2024-06-28',3],
+  ['2024-07-12',3],['2024-08-15',4],['2024-09-06',3],['2024-09-27',2],['2024-10-18',2],
+  ['2024-11-08',2],['2024-11-22',2],['2024-12-06',3],['2024-12-20',3],
+  ['2025-01-10',4],['2025-01-24',3],['2025-01-30',4],['2025-02-07',4],['2025-02-14',3],
+  ['2025-03-07',4],['2025-03-21',4],['2025-04-11',4],['2025-05-02',4],['2025-05-23',3],
+  ['2025-06-06',3],['2025-06-27',3],['2025-07-25',3],['2025-08-14',3],['2025-09-05',2],
+  ['2025-09-19',2],['2025-10-02',2],
+  ['2026-04-17',3],['2026-05-08',3],['2026-05-22',3],['2026-06-05',3],['2026-06-19',4],
+  ['2026-07-17',4],['2026-07-31',4],['2026-08-20',3],['2026-09-25',3],['2026-10-08',3],
+  ['2026-10-23',3],['2026-11-13',2],['2026-11-27',4],['2026-12-10',3],
+];
+const _stimVals = STIM_SERIES.map(r => r[1]);
+const STIM_BASE = _stimVals.reduce((a,b)=>a+b,0) / _stimVals.length;
+const STIM_STD  = Math.sqrt(_stimVals.map(v=>(v-STIM_BASE)**2).reduce((a,b)=>a+b,0) / _stimVals.length);
 
 function computeShiftD(bund, komp, imp){
   return ALPHA_BUND * (bund - BUND_BASE) + ALPHA_KOMP * (komp - KOMP_BASE) + imp;
@@ -1407,7 +1485,9 @@ function updateDataCard(){
       items.push(`<li><strong>${(imp>=0?'+':'') + imp.toFixed(2).replace('.',',')} Pp.</strong> Wahlkampf-Impuls <span class="dc-src">(freie Annahme)</span></li>`);
     }
     if (state.data === 'stim') {
-      items.push(`<li><strong>${stim.toFixed(1).replace('.',',')} %</strong> Politbarometer-Stimmung FDP <span class="dc-src">(FGW, aktuell 3 %; Elastizität α_S=0,2)</span></li>`);
+      const meanStr = STIM_BASE.toFixed(2).replace('.',',');
+      const stdStr  = STIM_STD.toFixed(2).replace('.',',');
+      items.push(`<li><strong>${stim.toFixed(1).replace('.',',')} %</strong> Politbarometer-Stimmung FDP <span class="dc-src">(FGW, 50 Erhebungen 2024&ndash;2026, μ=${meanStr} %, σ=${stdStr} Pp.; letzter Wert 10.12.2026: 3 %; Elastizität α_S=0,2)</span></li>`);
     }
     items.push(`<li>&nbsp;→ Erwarteter Shift: <strong>${(shift>=0?'+':'') + shift.toFixed(2).replace('.',',')} Pp.</strong></li>`);
   }
@@ -1442,6 +1522,14 @@ function renderMain(){
   vals.komp.textContent   = parseFloat(mKomp.value).toFixed(0);
   vals.impuls.textContent = parseFloat(mImpuls.value).toFixed(2).replace('.', ',');
   vals.stim.textContent   = parseFloat(mStim.value).toFixed(1).replace('.', ',');
+
+  // Draw the historical Stimmungs-Zeitreihe when that data basis is visible
+  if (state.data === 'stim') {
+    const stimCanvas = document.getElementById('stim-chart');
+    if (stimCanvas && stimCanvas.offsetWidth > 0) {
+      drawStimSeries(stimCanvas, STIM_SERIES, STIM_BASE, STIM_STD, parseFloat(mStim.value));
+    }
+  }
 
   // Set title + intro
   const dataSuffix = state.data === 'ext' ? ' (+ Bundestrend+Kompetenz)'
