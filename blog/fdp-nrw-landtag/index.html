@@ -640,13 +640,13 @@
         und historischer Wahlkampfentwicklungen. Alle Annahmen lassen sich
         direkt auf der Seite verändern.
       </p>
-      <div class="meta">Stand: 15. Dezember 2026 · Wahltag: 25. April 2027 · 131 Tage bis zur Wahl</div>
+      <div class="meta">Stand: 29. Dezember 2026 · Wahltag: 25. April 2027 · 117 Tage bis zur Wahl</div>
     </header>
 
     <div class="hero-metric">
       <div class="stat">
         <div class="label">Basismodell · Einzugswahrscheinlichkeit</div>
-        <div class="value good" id="hero-pin">10,6&#8239;%</div>
+        <div class="value good" id="hero-pin">10,5&#8239;%</div>
         <div class="sub">Monte-Carlo, 1 Mio. Durchläufe</div>
       </div>
       <div class="stat">
@@ -657,11 +657,11 @@
     </div>
 
     <div class="aggregators">
-      <div class="agg-title">Vergleich mit anderen Aggregatoren (Stand Nov. 2026)</div>
+      <div class="agg-title">Vergleich mit anderen Aggregatoren (Stand 29.12.2026)</div>
       <div class="agg-row">
         <div class="agg-cell"><span class="aV">3,31&#8239;%</span><span class="aL">Eigener Schnitt<br>(3 Institute, zeitgewichtet)</span></div>
-        <div class="agg-cell"><span class="aV">3,6&#8239;%</span><span class="aL">PolitFacts<br>Wahlprognose</span></div>
-        <div class="agg-cell"><span class="aV">3,8&#8239;%</span><span class="aL">PolitPro<br>Wahltrend</span></div>
+        <div class="agg-cell"><span class="aV">3,6&#8239;%</span><span class="aL">PolitFacts<br>Umfrageindex (15.11.)</span></div>
+        <div class="agg-cell"><span class="aV">3,1&#8239;%</span><span class="aL">PolitPro<br>Wahltrend</span></div>
       </div>
       <div class="agg-note">Alle drei liegen deutlich unter 5&#8239;%. Keine Methode zeigt derzeit einen Trend zum Einzug.</div>
     </div>
@@ -683,7 +683,8 @@
     <h2>1. Aktuelle Umfragelage</h2>
     <p>
       Sieben veröffentlichte NRW-Landtagsumfragen aus dem Jahr 2026
-      (Quelle: <a href="https://www.wahlrecht.de/umfragen/landtage/nordrhein-westfalen.htm" target="_blank" rel="noopener">wahlrecht.de</a>):
+      (Quelle: <a href="https://www.wahlrecht.de/umfragen/landtage/nordrhein-westfalen.htm" target="_blank" rel="noopener">wahlrecht.de</a>, abgerufen am 29.12.2026;
+      seit dem 15.&nbsp;November ist keine neue hinzugekommen):
     </p>
 
     <table>
@@ -711,8 +712,8 @@
 
     <h2>2. Historische Kalibrierung</h2>
     <p>
-      Bevor es ans Modellieren geht, die Datenbasis: Sieben FDP-Landtagswahlen
-      mit Umfragewert etwa vier bis fünf Monate vor der Wahl im Vergleich zum
+      Bevor es ans Modellieren geht, die Datenbasis: Neun Landtagswahlen
+      mit FDP-Umfragewert etwa vier bis fünf Monate vor der Wahl im Vergleich zum
       tatsächlichen Ergebnis.
     </p>
 
@@ -728,17 +729,17 @@
 
     <p class="footnote">
       <sup class="fn">①</sup> NRW-2012-Umfragewert nur grob dokumentiert &ndash; die FDP lag im Winter 2011/12 je nach Institut zwischen 2 und 5&nbsp;%.
-      <br><sup class="fn">②</sup> Baden-Württemberg 2026: exakter FDP-Prozentwert nicht in allen Quellen eindeutig; das Ausscheiden ist amtlich bestätigt.
-      <br><sup class="fn">③</sup> Sachsen-Anhalt 2026: Quellen nennen zwischen 2,0 und 2,6&nbsp;% &ndash; wir verwenden die am häufigsten zitierten 2,6&nbsp;%.
+      <br><sup class="fn">②</sup> Berlin 2026: Mittel aus Infratest dimap (29.04., 3&nbsp;%) und der Umfrage vom 15.05. (4&nbsp;%).
+      <br><sup class="fn">③</sup> Mecklenburg-Vorpommern 2026: Im Vier-bis-fünf-Monats-Fenster wies kein Institut die FDP einzeln aus; die nächstliegenden Umfragen davor (17.03.) und danach (22.06.) nennen beide 3&nbsp;%.
     </p>
 
     <div class="histbar-list" id="hist-bars"></div>
 
     <p style="margin-top: 1.5rem;">
-      Auffällig: Alle vier Wahlen seit 2025 gingen für die FDP gegenüber dem
+      Auffällig: Alle sechs Wahlen seit 2025 gingen für die FDP gegenüber dem
       früheren Umfragestand verloren. NRW 2012 zeigt zwar, dass starke
       Aufholjagden möglich sind &ndash; aber eben als Ausnahmefall. Die
-      Standardabweichung der absoluten Veränderungen (±&nbsp;3,5&nbsp;Pp.)
+      Standardabweichung der absoluten Veränderungen (±&nbsp;3,2&nbsp;Pp.)
       kalibriert die Volatilitätsannahmen in Modell&nbsp;C.
     </p>
 
@@ -788,7 +789,7 @@
         <!-- Basis-Slider -->
         <div class="control" data-slot="mu">
           <label>Startwert heute <span class="ctl-val"><span id="m-mu-val">3,31</span>&#8239;%</span></label>
-          <input type="range" id="m-mu" min="1" max="8" step="0.05" value="3.31" />
+          <input type="range" id="m-mu" min="1" max="8" step="0.01" value="3.31" />
         </div>
 
         <!-- Modell A -->
@@ -809,8 +810,8 @@
 
         <!-- Modell C -->
         <div class="control" data-slot="sigDay">
-          <label>Tagesvolatilität σ<sub>Tag</sub> <span class="ctl-val"><span id="m-sigDay-val">0,29</span>&#8239;Pp.</span></label>
-          <input type="range" id="m-sigDay" min="0.05" max="0.6" step="0.01" value="0.29" />
+          <label>Tagesvolatilität σ<sub>Tag</sub> <span class="ctl-val"><span id="m-sigDay-val">0,27</span>&#8239;Pp.</span></label>
+          <input type="range" id="m-sigDay" min="0.05" max="0.6" step="0.01" value="0.27" />
         </div>
         <div class="control" data-slot="drift">
           <label>Täglicher Drift <span class="ctl-val"><span id="m-drift-val">0,00</span>&#8239;Pp.</span></label>
@@ -819,8 +820,8 @@
 
         <!-- Erweiterte Datenbasis -->
         <div class="control" data-slot="bund">
-          <label>FDP Bundestrend <span class="ctl-val"><span id="m-bund-val">3,7</span>&#8239;%</span></label>
-          <input type="range" id="m-bund" min="2" max="10" step="0.1" value="3.7" />
+          <label>FDP Bundestrend <span class="ctl-val"><span id="m-bund-val">3,4</span>&#8239;%</span></label>
+          <input type="range" id="m-bund" min="2" max="10" step="0.1" value="3.4" />
         </div>
         <div class="control" data-slot="komp">
           <label>FDP Kompetenz-Index NRW <span class="ctl-val"><span id="m-komp-val">12</span></span></label>
@@ -860,7 +861,7 @@
       <div class="hist-caption" id="main-caption">Histogramm der simulierten Wahlergebnisse. Gelbe Linie = 5&#8239;%-Hürde.</div>
 
       <canvas id="canvas-main-aux" class="paths" style="margin-top:0.8rem; display:none;"></canvas>
-      <div class="hist-caption" id="main-caption-aux" style="display:none;">50 Beispielpfade über die 131 Tage. Grün: erreicht ≥ 5&#8239;%.</div>
+      <div class="hist-caption" id="main-caption-aux" style="display:none;">50 Beispielpfade über die 117 Tage. Grün: erreicht ≥ 5&#8239;%.</div>
     </div>
 
 
@@ -879,7 +880,7 @@
       nicht die Unsicherheit der Modellannahmen. Die größten Einschränkungen:
     </p>
     <ul>
-      <li>Nur sieben historische Vergleichswahlen.</li>
+      <li>Nur neun historische Vergleichswahlen.</li>
       <li>Keine Kalibrierung an sämtlichen deutschen Landtagswahlen.</li>
       <li>Die Gewichtung älterer Wahlen ist eine Modellentscheidung.</li>
       <li>Bundespolitische Entwicklungen, Kandidateneffekte, taktische Zweitstimmen nicht separat modelliert.</li>
@@ -900,8 +901,8 @@
       <strong>25&ndash;30&nbsp;%</strong> (optimistisch).
     </p>
     <p>
-      Spitzenkandidat Henning Höne &ndash; auf dem Landesparteitag am 6. Dezember
-      2026 offiziell nominiert &ndash; hat laut Infratest-dimap-NRW-Trend November 2026
+      Spitzenkandidat Henning Höne &ndash; auf der Landeswahlversammlung in Duisburg am
+      5. Dezember 2026 mit 92,5&nbsp;% gewählt &ndash; hat laut Infratest-dimap-NRW-Trend November 2026
       einen Bekanntheitsgrad von nur rund 8&ndash;13&nbsp;%. Die FDP braucht
       keinen durchschnittlichen Wahlkampf. Sie braucht eine überdurchschnittlich
       starke Trendwende.
@@ -911,8 +912,11 @@
     <ul class="source-list">
       <li>Umfragen NRW: <a href="https://www.wahlrecht.de/umfragen/landtage/nordrhein-westfalen.htm" target="_blank" rel="noopener">wahlrecht.de</a>, <a href="https://dawum.de/Nordrhein-Westfalen/" target="_blank" rel="noopener">dawum.de</a></li>
       <li>NRWTREND November 2026: <a href="https://www.infratest-dimap.de/umfragen-analysen/bundeslaender/nordrhein-westfalen/laendertrend/2026/november/" target="_blank" rel="noopener">Infratest dimap</a></li>
-      <li>Aggregatoren: <a href="https://politfacts.de/prognosen/wahlprognose-nordrhein-westfalen-2027" target="_blank" rel="noopener">PolitFacts</a>, PolitPro Wahltrend</li>
+      <li>Aggregatoren: <a href="https://politfacts.de/prognosen/wahlprognose-nordrhein-westfalen-2027" target="_blank" rel="noopener">PolitFacts</a>, <a href="https://politpro.eu/de/nordrhein-westfalen" target="_blank" rel="noopener">PolitPro Wahltrend</a></li>
       <li>Politische Stimmung (bundesweit, FDP): <a href="https://www.wahlrecht.de/umfragen/politbarometer/stimmung.htm" target="_blank" rel="noopener">wahlrecht.de · Politbarometer-Stimmung</a> (FGW)</li>
+      <li>FDP-Bundestrend: <a href="https://www.wahlrecht.de/umfragen/" target="_blank" rel="noopener">wahlrecht.de · Sonntagsfrage Bundestagswahl</a></li>
+      <li>Berlin und Mecklenburg-Vorpommern 2026, Umfragen und Ergebnisse: wahlrecht.de (<a href="https://www.wahlrecht.de/umfragen/landtage/berlin.htm" target="_blank" rel="noopener">Berlin</a>, <a href="https://www.wahlrecht.de/umfragen/landtage/mecklenburg-vorpommern.htm" target="_blank" rel="noopener">MV</a>)</li>
+      <li>Wahl Spitzenkandidat: <a href="https://www.fdp.nrw/sites/default/files/2026-12/WahlergebnisseLWVLTW2026FDPNRW_0.pdf" target="_blank" rel="noopener">FDP NRW, Ergebnisse der Landeswahlversammlung</a></li>
       <li>Wahltermin 25.&nbsp;April 2027: <a href="https://www.land.nrw/pressemitteilung/kabinett-setzt-landtagswahl-2027-auf-den-25-april-fest" target="_blank" rel="noopener">Kabinettsbeschluss NRW</a></li>
       <li>Hamburg-Wahl 2025: <a href="https://www.hamburg.de/politik-und-verwaltung/behoerden/behoerde-fuer-inneres-und-sport/presseservice/pressemeldungen/amtliches-endergebnis-der-buergerschaftswahl-2025-festgestellt-1039904" target="_blank" rel="noopener">amtliches Endergebnis</a></li>
       <li>BW-Wahl 2026: <a href="https://im.baden-wuerttemberg.de/de/service/presse-und-oeffentlichkeitsarbeit/pressemitteilung/pid/endgueltiges-landesergebnis-der-landtagswahl-2026-festgestellt" target="_blank" rel="noopener">Landeswahlausschuss BW</a>, <a href="https://www.bpb.de/kurz-knapp/hintergrund-aktuell/575886/landtagswahl-baden-wuerttemberg-2026-gruene-mit-den-meisten-stimmen/" target="_blank" rel="noopener">bpb</a></li>
@@ -940,6 +944,8 @@ const HIST = [
   { name: 'BW 2026',        poll: 6.0,  result: 4.4,  recent: true  },
   { name: 'RP 2026',        poll: 4.0,  result: 2.1,  recent: true  },
   { name: 'Sachsen-A. 2026',poll: 3.0,  result: 2.6,  recent: true  },
+  { name: 'Berlin 2026',    poll: 3.5,  result: 2.5,  recent: true  },
+  { name: 'Meck.-Vorp. 2026',poll: 3.0, result: 1.0,  recent: true  },
 ];
 HIST.forEach(h => {
   h.absChange = h.result - h.poll;
@@ -1175,7 +1181,7 @@ function runScenarios(){
     { n: 'Sehr pessimistisch', w: 0.10, d: '10 % Gewicht alte NRW-Wahlen' },
     { n: 'Basismodell',        w: 0.20, d: '20 % Gewicht alte NRW-Wahlen' },
     { n: 'Moderat',            w: 0.30, d: '30 % Gewicht alte NRW-Wahlen' },
-    { n: 'Gleich gewichtet',   w: 3/7,  d: 'Alle sieben Wahlen gleich' },
+    { n: 'Gleich gewichtet',   w: 3/9,  d: 'Alle neun Wahlen gleich' },
     { n: 'Optimistisch',       w: 0.50, d: '50 % Gewicht alte NRW-Wahlen' },
   ];
   for (const s of defs){
@@ -1195,7 +1201,7 @@ function runScenarios(){
 // ============================================================
 //  Modell C – Random Walk / Brownsche Bewegung
 // ============================================================
-const DAYS_TO_ELECTION = 131;
+const DAYS_TO_ELECTION = 117;
 
 function runRW(mu0, sigDay, drift, nPaths, nDays, keepPathsCount){
   const endVals = new Float32Array(nPaths);
@@ -1339,11 +1345,11 @@ function drawPaths(canvas, paths, mu0, nDays){
 const ALPHA_BUND = 0.3;   // Pp per federal Pp
 const ALPHA_KOMP = 0.05;  // Pp per competence point
 const ALPHA_STIM = 0.20;  // Pp per mood-vs-mean Pp
-const BUND_BASE  = 3.7;
+const BUND_BASE  = 3.4;
 const KOMP_BASE  = 12;
 
 // Politbarometer-Stimmung FDP, FGW (Rohdaten, nur gewichtet, nicht projiziert).
-// Quelle: wahlrecht.de/umfragen/politbarometer/stimmung.htm, abgerufen 15.12.2026.
+// Quelle: wahlrecht.de/umfragen/politbarometer/stimmung.htm, abgerufen 29.12.2026.
 const STIM_SERIES = [
   ['2024-01-12',4],['2024-02-02',4],['2024-02-23',4],['2024-03-08',3],['2024-03-22',4],
   ['2024-04-12',4],['2024-04-26',4],['2024-05-17',5],['2024-06-13',4],['2024-06-28',3],
@@ -1381,7 +1387,7 @@ const state = {
 const MODEL_DEFAULTS = {
   A: { sigA: 2.0 },
   B: { sigB: 0.5, wOld: 20, nSim: 100000 },
-  C: { sigDay: 0.29, drift: 0.0, nSim: 100000 },
+  C: { sigDay: 0.27, drift: 0.0, nSim: 100000 },
 };
 
 const MODEL_META = {
@@ -1390,7 +1396,7 @@ const MODEL_META = {
   B: { title: 'Modell B · Historisches Monte-Carlo',
        intro: 'Jeder Durchlauf wählt per gewichtetem Losverfahren eine historische Wahl und überträgt deren relative Stimmenveränderung.' },
   C: { title: 'Modell C · Random Walk',
-       intro: 'FDP-Anteil als Brownsche Bewegung über 131 Tage. Tagesvolatilität aus historischer Streuung kalibriert.' },
+       intro: 'FDP-Anteil als Brownsche Bewegung über 117 Tage. Tagesvolatilität aus historischer Streuung kalibriert.' },
 };
 
 // Which controls each (model, data) combination needs
@@ -1467,9 +1473,9 @@ function updateDataCard(){
   items.push(`<li><strong>${mu.toFixed(2).replace('.',',')} %</strong> aktueller Umfrageschnitt <span class="dc-src">(Infratest dimap · INSA · Forsa, zeitgewichtet)</span></li>`);
   if (state.model === 'B' || state.model === 'C') {
     const why = state.model === 'B'
-      ? '7 historische Wahlen für relative Stimmenveränderungen'
-      : '7 historische Wahlen zur Volatilitäts-Kalibrierung (σ₁₄₂ ≈ 3,5 Pp.)';
-    items.push(`<li><strong>Historische Wahlen</strong> ${why} <span class="dc-src">(NRW 2012/17/22, HH 2025, BW/RP/SA 2026)</span></li>`);
+      ? '9 historische Wahlen für relative Stimmenveränderungen'
+      : '9 historische Wahlen zur Volatilitäts-Kalibrierung (σ₁₄₂ ≈ 3,2 Pp.)';
+    items.push(`<li><strong>Historische Wahlen</strong> ${why} <span class="dc-src">(NRW 2012/17/22, HH 2025, BW/RP/SA/BE/MV 2026)</span></li>`);
   }
   if (state.data === 'ext' || state.data === 'stim') {
     const bund = parseFloat(mBund.value);
@@ -1479,7 +1485,7 @@ function updateDataCard(){
     const shift = state.data === 'stim'
       ? computeShiftStim(bund, komp, imp, stim)
       : computeShiftD(bund, komp, imp);
-    items.push(`<li><strong>${bund.toFixed(1).replace('.',',')} %</strong> FDP-Bundestrend <span class="dc-src">(Instituts-Schnitt 15.12.2026: ca. 3,7 %; INSA 13.12. 3,0, Forsa 8.12. 4,0; Elastizität α_B=0,3)</span></li>`);
+    items.push(`<li><strong>${bund.toFixed(1).replace('.',',')} %</strong> FDP-Bundestrend <span class="dc-src">(Mittel der jeweils letzten Umfrage von 8 Instituten, 29.12.2026; Spanne 3 % (u. a. Forsa 22.12.) bis 5 % (YouGov 15.12.), INSA 21.12.: 4 %; Elastizität α_B=0,3)</span></li>`);
     items.push(`<li><strong>${komp.toFixed(0)}</strong> FDP-Kompetenz-Index NRW <span class="dc-src">(Infratest dimap NRWTREND, Elastizität α_K=0,05)</span></li>`);
     if (Math.abs(imp) > 0.001) {
       items.push(`<li><strong>${(imp>=0?'+':'') + imp.toFixed(2).replace('.',',')} Pp.</strong> Wahlkampf-Impuls <span class="dc-src">(freie Annahme)</span></li>`);
@@ -1575,7 +1581,7 @@ function renderMain(){
     mL2.textContent = 'σ am Wahltag';     mM2.textContent = r.stdEnd.toFixed(2).replace('.', ',') + ' Pp.';
     mL3.textContent = 'Erwartungswert';   mM3.textContent = fmtPct2S(r.exp);
     drawPaths(canvasMain, r.paths, mu, DAYS_TO_ELECTION);
-    mainCaption.textContent = '50 Beispielpfade über die 131 Tage. Grün: erreicht ≥ 5 %.';
+    mainCaption.textContent = '50 Beispielpfade über die 117 Tage. Grün: erreicht ≥ 5 %.';
     drawHistogram(canvasAux, r.samples);
     mainCaptionAux.textContent = 'Histogramm der Endwerte am Wahltag.';
     auxVisible = true;
