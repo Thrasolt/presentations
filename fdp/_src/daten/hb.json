@@ -12,7 +12,7 @@
   "notiz": "Spitzenkandidat ist der Landes- und Fraktionsvorsitzende Thore Schäck, gewählt am 28.&nbsp;November 2026. Besonderheit: Die Fünfprozenthürde gilt in Bremen und Bremerhaven getrennt; das Modell rechnet nur mit dem Landeswert.",
   "quellen": [ "Spitzenkandidat: <a href=\"https://www.fdp.de/thore-schaeck-fuehrt-fdp-den-wahlkampf-2027\" target=\"_blank\" rel=\"noopener\">FDP</a>" ],
   "fruehereWahlen": [
-    { "name": "Bremen 2015", "umfrage": 1.6, "ergebnis": 6.6, "basis": "1 Umfrage, 60–365 Tage vorher, davon 1 ohne FDP-Ausweis" },
+    { "name": "Bremen 2011", "umfrage": 3.7, "ergebnis": 2.4, "basis": "2 Umfragen, 90–180 Tage vorher" },
     { "name": "Bremen 2019", "umfrage": 6.0, "ergebnis": 5.9, "basis": "1 Umfrage, 90–180 Tage vorher" },
     { "name": "Bremen 2023", "umfrage": 5.0, "ergebnis": 5.1, "basis": "2 Umfragen, 60–365 Tage vorher" }
   ],

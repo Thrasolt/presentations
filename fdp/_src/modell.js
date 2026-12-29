@@ -3,16 +3,16 @@
 export const HUERDE = 5;
 const TAG = 864e5;
 
-// Referenz: Startwert, für den die Streuungen σ_A = 2,0 und σ_Tag = 0,27 kalibriert sind (NRW).
+// Referenz: Startwert, für den die Streuungen σ_A = 2,0 und σ_Tag = 0,21 kalibriert sind (NRW).
 const REF_NIVEAU = 3.31;
 const SIG_A = 2.0;
-const SIG_TAG = 0.27;
+const SIG_TAG = 0.21;
 
-// Rückkehr zum langfristigen Niveau: Halbwertszeit 260 Tage. So gewählt, dass die Streuung bei
-// σ_Tag = 0,27 auf lange Sicht 3,7 Pp. erreicht. So weit lagen Umfrage und Ergebnis der FDP bei
-// Landtagswahlen seit 2005 im quadratischen Mittel auseinander, wenn drei bis vier Jahre dazwischen
-// lagen (2,2 Pp. bei 90–180 Tagen, 3,1 bei einem Jahr, 3,5 bei zwei Jahren).
-export const HALBWERT_RUECKKEHR = 260;
+// Rückkehr zum langfristigen Niveau. σ_Tag und Halbwertszeit sind zusammen angepasst an die
+// Abweichung zwischen Umfrage und Ergebnis der FDP bei Landtagswahlen seit 2005, je nach Abstand
+// (quadratisches Mittel in Pp., gemessen / Modell): 90–180 Tage 2,2 / 2,2; ein Jahr 3,1 / 3,1;
+// zwei Jahre 3,5 / 3,6; drei bis vier Jahre 3,7 / 3,7.
+export const HALBWERT_RUECKKEHR = 440;
 const THETA = Math.LN2 / HALBWERT_RUECKKEHR;
 
 export const ALPHA_BUND = 0.3;
@@ -41,11 +41,15 @@ export function startwert(wahl, stand, nd) {
     const g = 0.5 ** (tageBis(p.datum, stand) / 60);
     s += g * (p.fdp ?? nd); w += g;
   }
-  return rund(s / w, 2);
+  // Direkt nach einer Wahl gibt es noch keine neue Umfrage: dann zählt das Ergebnis
+  return w ? rund(s / w, 2) : wahl.letzteWahl.ergebnis;
 }
 
-// Langfristiges Niveau: Mittel aller Umfragen der letzten 24 Monate.
-export const niveau = (wahl, nd) => rund(mittel(wahl.umfragen.map(p => p.fdp ?? nd)), 2);
+// Langfristiges Niveau: Mittel der Umfragen der letzten 24 Monate, aber nur seit der letzten Wahl.
+export function niveau(wahl, stand, nd) {
+  const u = wahl.umfragen.filter(p => p.datum > wahl.letzteWahl.datum && tageBis(p.datum, stand) <= 731);
+  return u.length ? rund(mittel(u.map(p => p.fdp ?? nd)), 2) : wahl.letzteWahl.ergebnis;
+}
 
 // Kleine Parteien schwanken in Prozentpunkten weniger: σ wächst mit der Wurzel des Startwerts.
 const skala = mu => Math.sqrt(mu / REF_NIVEAU);
@@ -105,26 +109,30 @@ export function simuliereB(mu, sig, wAlt, n, eigene, juengste) {
 }
 
 // Modell C: Random Walk mit Rückkehr zum langfristigen Niveau (Ornstein-Uhlenbeck).
-// Lange Zeiträume laufen in Mehrtagesschritten mit exakter Übergangsverteilung.
-// `drift` in Pp. pro Tag; die Rückkehr zum Niveau dämpft ihn über lange Zeiträume.
-export function simuliereC(mu, niv, sigTag, drift, n, tage, nPfade) {
-  const schritte = Math.max(1, Math.min(tage, 120));
-  const dt = tage / schritte;
-  const a = Math.exp(-THETA * dt);
-  const sd = sigTag * Math.sqrt((1 - a * a) / (2 * THETA));
+// Die Endwerte werden direkt aus der exakten Verteilung am Wahltag gezogen; Schritt für Schritt
+// laufen nur die Beispielpfade. `shift` (Pp.) kommt am Wahltag voll an. Werte unter 0 bleiben in der
+// Rechnung erhalten, weil Kappen den Mittelwert nach oben ziehen würde; gezeichnet wird ab 0.
+export function simuliereC(mu, niv, sigTag, shift, n, tage, nPfade) {
+  const uebergang = dt => {
+    const a = Math.exp(-THETA * dt);
+    return [a, sigTag * Math.sqrt((1 - a * a) / (2 * THETA))];
+  };
+  const [aEnde, sigEnde] = uebergang(tage);
+  const mitte = niv + (mu - niv) * aEnde + shift;
   const werte = new Float32Array(n);
-  const pfade = [];
-  for (let p = 0; p < n; p++) {
+  for (let i = 0; i < n; i++) werte[i] = mitte + sigEnde * randn();
+
+  const schritte = Math.max(1, Math.min(tage, 120));
+  const [a, sd] = uebergang(tage / schritte);
+  const pfade = Array.from({ length: nPfade }, () => {
+    const pfad = new Float32Array(schritte + 1);
     let x = mu;
-    const pfad = p < nPfade ? new Float32Array(schritte + 1) : null;
-    if (pfad) pfad[0] = x;
+    pfad[0] = mu;
     for (let s = 1; s <= schritte; s++) {
-      x = Math.max(0, niv + (x - niv) * a + drift * dt + sd * randn());
-      if (pfad) pfad[s] = x;
+      x = niv + (x - niv) * a + sd * randn();
+      pfad[s] = Math.max(0, x + shift * s / schritte);
     }
-    werte[p] = x;
-    if (pfad) pfade.push(pfad);
-  }
-  const sigEnde = sigTag * Math.sqrt((1 - Math.exp(-2 * THETA * tage)) / (2 * THETA));
+    return pfad;
+  });
   return { ...auswerten(werte), pfade, sigEnde };
 }

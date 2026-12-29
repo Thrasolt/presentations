@@ -2,12 +2,12 @@
   "stand": "2026-12-29",
   "nichtAusgewiesen": 1.6,
   "vergleichswahlen": [
-    { "name": "Hamburg 2025", "land": "hh", "umfrage": 4.0, "ergebnis": 2.3 },
-    { "name": "BW 2026", "land": "bw", "umfrage": 6.0, "ergebnis": 4.4 },
-    { "name": "RP 2026", "land": "rp", "umfrage": 4.0, "ergebnis": 2.1 },
-    { "name": "Sachsen-A. 2026", "land": "st", "umfrage": 3.0, "ergebnis": 2.6 },
-    { "name": "Berlin 2026", "land": "be", "umfrage": 3.5, "ergebnis": 2.5 },
-    { "name": "Meck.-Vorp. 2026", "land": "mv", "umfrage": 3.0, "ergebnis": 1.0 }
+    { "name": "Hamburg 2025", "land": "hh", "umfrage": 3.5, "ergebnis": 2.3, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "BW 2026", "land": "bw", "umfrage": 6.0, "ergebnis": 4.4, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "RP 2026", "land": "rp", "umfrage": 2.8, "ergebnis": 2.1, "basis": "2 Umfragen, 90–180 Tage vorher, davon 1 ohne FDP-Ausweis" },
+    { "name": "Sachsen-A. 2026", "land": "st", "umfrage": 2.5, "ergebnis": 2.6, "basis": "3 Umfragen, 90–180 Tage vorher, davon 1 ohne FDP-Ausweis" },
+    { "name": "Berlin 2026", "land": "be", "umfrage": 3.3, "ergebnis": 2.5, "basis": "3 Umfragen, 90–180 Tage vorher" },
+    { "name": "Meck.-Vorp. 2026", "land": "mv", "umfrage": 2.3, "ergebnis": 1.0, "basis": "2 Umfragen, 90–180 Tage vorher, davon 1 ohne FDP-Ausweis" }
   ],
   "stimmung": [
     [ "2024-01-12", 4 ],

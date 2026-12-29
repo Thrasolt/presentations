@@ -66,7 +66,7 @@ function datenkarte(sh) {
     li.push(`<li><strong>${D.eigene.length + D.juengste.length} historische Wahlen</strong> für relative Stimmenveränderungen <span class="dc-src">(${[...D.eigene, ...D.juengste].map(h => h.name).join(', ')})</span></li>`);
   }
   if (state.model === 'C') {
-    li.push(`<li><strong>${de(D.niveau, 2)} %</strong> langfristiges Niveau <span class="dc-src">(Mittel der Umfragen der letzten 24 Monate)</span></li>`);
+    li.push(`<li><strong>${de(D.niveau, 2)} %</strong> langfristiges Niveau <span class="dc-src">(Mittel der Umfragen seit der letzten Wahl, höchstens 24 Monate)</span></li>`);
   }
   if (state.data !== 'basic') {
     if (D.hatBundestrend) li.push(`<li><strong>${de(wert('bund'), 1)} %</strong> FDP-Bundestrend <span class="dc-src">(jüngste Umfrage von 8 Instituten, zeitgewichtet; Elastizität α_B=0,3)</span></li>`);
@@ -104,7 +104,7 @@ function render() {
   if (state.data === 'stim') drawStimSeries($('stim-chart'), D.stimmung, STIM_BASE, STIM_STD, wert('stim'));
 
   if (state.model === 'A') {
-    const m = mu + sh, sig = wert('sigA');
+    const m = Math.max(0.1, mu + sh), sig = wert('sigA');
     ergebnis(1 - normCdf(5, m, sig), 'Erwartungswert', de(m, 2) + ' %',
       'Rel. Zuwachs nötig', m < 5 ? de((5 / m - 1) * 100, 0) + ' %' : 'keiner');
     drawNormal(main, m, sig);
@@ -116,8 +116,8 @@ function render() {
     drawHistogram(main, r.samples);
     $('main-caption').textContent = 'Histogramm der simulierten Wahlergebnisse. Gelbe Linie = 5 %-Hürde.';
   } else {
-    const drift = state.data === 'basic' ? wert('drift') : sh / TAGE;
-    const r = simuliereC(mu, D.niveau, wert('sigDay'), drift, nSim, TAGE, 50);
+    const wirkung = state.data === 'basic' ? wert('drift') * TAGE : sh;
+    const r = simuliereC(mu, D.niveau, wert('sigDay'), wirkung, nSim, TAGE, 50);
     ergebnis(r.prob, 'σ am Wahltag', de(r.sigEnde, 2) + ' Pp.', 'Erwartungswert', de(r.exp, 2) + ' %');
     drawPaths(main, r.pfade, mu, TAGE);
     $('main-caption').textContent = `50 Beispielpfade über die ${TAGE.toLocaleString('de-DE')} Tage. Grün: erreicht ≥ 5 %.`;

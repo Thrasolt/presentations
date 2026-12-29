@@ -19,6 +19,9 @@ const farbe = p => (p >= 0.2 ? 'good' : p >= 0.1 ? 'warn' : 'bad');
 const pp = v => `<span style="color:var(--${v >= 0 ? 'good' : 'bad'})">${v >= 0 ? '+' : ''}${de(v, 1)}&nbsp;Pp.</span>`;
 const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
+// Rückblick auf 22 Landtagswahlen seit 2005 mit Umfragewert 2–4,5 % (Mittel 90–180 Tage vorher)
+const BRIER_A = '0,16', BRIER_B = '0,21';
+
 const W_ALT = 0.2, SIG_START = 0.5;
 
 function berechne(wahl, g) {
@@ -28,9 +31,9 @@ function berechne(wahl, g) {
   return {
     ...wahl,
     start,
-    niveau: niveau(wahl, nd),
+    niveau: niveau(wahl, g.stand, nd),
     basis,
-    geschaetzt: basis.every(p => p.fdp == null),
+    geschaetzt: basis.length > 0 && basis.every(p => p.fdp == null),
     hatNd: basis.some(p => p.fdp == null),
     tage: tageBis(g.stand, wahl.termin),
     // Alles ab 2028: mehr als ein Jahr hin
@@ -71,17 +74,13 @@ function historie(w, g) {
     const v = h.ergebnis - h.umfrage, c = v >= 0 ? 'pos' : 'neg';
     return `<div class="histbar"><div class="name">${h.name}</div><div class="track"><div class="mid"></div><div class="bar ${c}" style="width:${(Math.abs(v) / max * 48).toFixed(1)}%"></div></div><div class="val ${c}">${v >= 0 ? '+' : ''}${de(v, 1)}&#8239;Pp.</div></div>`;
   };
-  const eigeneNote = w.kuerzel === 'nrw'
-    ? 'NRW 2012: Umfragewert nur grob dokumentiert &ndash; die FDP lag im Winter 2011/12 je nach Institut zwischen 2 und 5&nbsp;%.'
-    : 'Umfragewerte: ' + w.fruehereWahlen.map(h => `${h.name} (${h.basis})`).join('; ') + '.';
   return `<table>
       <thead><tr><th>Wahl</th><th class="num">Umfrage</th><th class="num">Ergebnis</th><th class="num">Differenz</th></tr></thead>
       <tbody>${alle.map(zeile).join('\n        ')}</tbody>
     </table>
     <p class="footnote">
-      ${eigeneNote}
-      <br>Berlin 2026: Mittel aus Infratest dimap (29.04., 3&nbsp;%) und der Umfrage vom 15.05. (4&nbsp;%).
-      <br>Mecklenburg-Vorpommern 2026: nächstliegende Umfragen mit FDP-Wert vom 17.03. und 22.06., beide 3&nbsp;%.
+      Umfragewert = Mittel aller Umfragen 90 bis 180&nbsp;Tage vor der Wahl, &bdquo;nicht ausgewiesen&ldquo; zählt ${pct(g.nichtAusgewiesen)}.
+      Wahlen, vor denen kein Institut die FDP auswies, sind ausgelassen. Grundlage: ${alle.map(h => `${h.name} (${h.basis})`).join('; ')}.
     </p>
     <div class="histbar-list">
       ${alle.map(balken).join('\n      ')}
@@ -181,7 +180,7 @@ function seite(w, g, wahlen, bund) {
 
   const daten = {
     termin: w.termin, start: w.start, niveau: w.niveau, kompetenz, hatBundestrend: !istBund,
-    startQuelle: `${institute}, zeitgewichtet${w.hatNd ? '; „nicht ausgewiesen“ = ' + de(nd, 1) + ' %' : ''}`,
+    startQuelle: !w.basis.length ? 'letztes Wahlergebnis, noch keine neue Umfrage' : `${institute}, zeitgewichtet${w.hatNd ? '; „nicht ausgewiesen“ = ' + de(nd, 1) + ' %' : ''}`,
     eigene: w.fruehereWahlen, juengste: g.vergleichswahlen, stimmung: g.stimmung,
   };
   const fernHinweis = w.fern ? `
@@ -221,12 +220,12 @@ function seite(w, g, wahlen, bund) {
       <div class="stat">
         <div class="label">Basismodell · Einzugswahrscheinlichkeit</div>
         <div class="value ${farbe(p)}">${chance(p)}</div>
-        <div class="sub">${w.fern ? 'Momentaufnahme, keine Prognose' : 'Modell B, exakt gerechnet'}</div>
+        <div class="sub">${w.fern ? 'Momentaufnahme, keine Prognose' : 'Modell B'} · Modell A: ${chance(chanceA(w.start))}</div>
       </div>
       <div class="stat">
-        <div class="label">${w.geschaetzt ? 'Startwert (geschätzt)' : 'Aktueller Umfrageschnitt'}</div>
+        <div class="label">${w.geschaetzt ? 'Startwert (geschätzt)' : w.basis.length ? 'Aktueller Umfrageschnitt' : 'Letztes Wahlergebnis'}</div>
         <div class="value">${pct(w.start, 2)}</div>
-        <div class="sub">${w.geschaetzt ? 'FDP wird nicht einzeln ausgewiesen' : `Zeitgewichtet · ${nInst} · Halbwertszeit 60&nbsp;Tage`}</div>
+        <div class="sub">${!w.basis.length ? 'Noch keine Umfrage seit der Wahl' : w.geschaetzt ? 'FDP wird nicht einzeln ausgewiesen' : `Zeitgewichtet · ${nInst} · Halbwertszeit 60&nbsp;Tage`}</div>
       </div>
     </div>
     ${fernHinweis}
@@ -248,7 +247,7 @@ function seite(w, g, wahlen, bund) {
     ${umfrageTabelle(w, g)}
     <p>
       Aus der jeweils jüngsten Umfrage jedes Instituts seit der letzten Wahl (Halbwertszeit 60&nbsp;Tage) ergibt sich ein
-      Startwert von <strong>${pct(w.start, 2)}</strong>. Das Mittel der letzten 24&nbsp;Monate liegt bei ${pct(w.niveau, 2)}.
+      Startwert von <strong>${pct(w.start, 2)}</strong>. Das langfristige Mittel seit der letzten Wahl (höchstens 24&nbsp;Monate) liegt bei ${pct(w.niveau, 2)}.
     </p>
 
     ${istBund || w.hatNd ? `${h2('Was heißt &bdquo;nicht ausgewiesen&ldquo;?', 'nicht-ausgewiesen')}${istBund ? ndLang(nd) : ndKurz(w, nd)}` : ''}
@@ -260,7 +259,7 @@ function seite(w, g, wahlen, bund) {
     </p>
     ${historie(w, g)}
     <p style="margin-top: 1.5rem;">
-      Alle sechs Landtagswahlen seit 2025 gingen für die FDP gegenüber dem früheren Umfragestand verloren.
+      Bei ${['keiner', 'einer', 'zwei', 'drei', 'vier', 'fünf', 'allen'][g.vergleichswahlen.filter(h => h.ergebnis < h.umfrage).length]} der sechs Landtagswahlen seit 2025 blieb die FDP unter ihrem früheren Umfragestand, und bei keiner schaffte sie den Einzug.
       ${w.kuerzel === 'nrw' ? 'NRW 2012 zeigt zwar, dass starke Aufholjagden möglich sind &ndash; aber eben als Ausnahmefall.' : ''}
     </p>
 
@@ -272,7 +271,7 @@ function seite(w, g, wahlen, bund) {
     <ul>
       <li><strong>Normalverteilung:</strong> Startwert plus Prognoseunsicherheit.</li>
       <li><strong>Historisches Monte-Carlo:</strong> Jeder Durchlauf lost eine Vergleichswahl aus und überträgt deren relative Veränderung.</li>
-      <li><strong>Random Walk:</strong> Der Wert schwankt täglich bis zum Wahltag und wird dabei zum Mittel der letzten 24&nbsp;Monate gezogen (Halbwertszeit 260&nbsp;Tage). Ohne diesen Zug würde die Streuung über Jahre unrealistisch groß; so bleibt sie auf dem Maß, das Landtagswahlen seit 2005 zeigen.</li>
+      <li><strong>Random Walk:</strong> Der Wert schwankt täglich bis zum Wahltag und wird dabei zum langfristigen Umfragemittel gezogen (Halbwertszeit 440&nbsp;Tage). Schwankung und Rückkehr sind an die Abweichungen zwischen Umfrage und Ergebnis bei Landtagswahlen seit 2005 angepasst.</li>
     </ul>
 
     <div class="pickers">
@@ -341,11 +340,17 @@ function seite(w, g, wahlen, bund) {
     ${h2('Sensitivitätsanalyse')}
     <p>
       Entscheidend ist, wie stark man die früheren Wahlen ${istBund ? 'im Bund' : 'im Land'} gegenüber den
-      durchweg enttäuschenden Landtagswahlen seit 2025 gewichtet.
+      enttäuschenden Landtagswahlen seit 2025 gewichtet.
     </p>
     <div class="scenarios">${szenarien.join('\n      ')}</div>
 
     ${h2('Wie belastbar ist das?')}
+    <p>
+      <strong>Rückblick:</strong> Bei 22 Landtagswahlen seit 2005 stand die FDP drei bis sechs Monate vorher zwischen 2 und 4,5&nbsp;%.
+      Fünfmal schaffte sie den Einzug (23&nbsp;%). Mit den damals verfügbaren Daten hätte Modell&nbsp;A im Schnitt 17&nbsp;% angegeben,
+      Modell&nbsp;B 15&nbsp;%. Beide sind also eher zu vorsichtig, und Modell&nbsp;A traf die Einzelfälle besser
+      (Brier-Wert ${BRIER_A} gegen ${BRIER_B}, kleiner ist besser).
+    </p>
     <p>Viele Durchläufe reduzieren den Zufallsfehler, aber nicht die Unsicherheit der Annahmen:</p>
     <ul>
       <li>Nur ${nAlle} historische Vergleichswahlen; ihre Gewichtung ist eine Modellentscheidung.</li>
