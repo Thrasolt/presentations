@@ -19,6 +19,7 @@
     { "name": "NRW 2022", "umfrage": 10.8, "ergebnis": 5.9, "basis": "4 Umfragen, 90–180 Tage vorher" }
   ],
   "umfragen": [
+    { "datum": "2026-12-29", "institut": "Forsa", "fdp": 3.0 },
     { "datum": "2026-11-15", "institut": "Infratest dimap", "fdp": 3.0 },
     { "datum": "2026-10-16", "institut": "INSA", "fdp": 4.0 },
     { "datum": "2026-09-23", "institut": "Forsa", "fdp": 3.0 },
