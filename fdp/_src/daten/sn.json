@@ -1,0 +1,23 @@
+{
+  "kuerzel": "sn",
+  "name": "Sachsen",
+  "kurz": "Sachsen",
+  "parlament": "den Sächsischen Landtag",
+  "termin": "2029-09-02",
+  "terminFest": false,
+  "terminText": "Herbst 2029",
+  "letzteWahl": { "datum": "2024-09-01", "ergebnis": 0.9 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/sachsen.htm",
+  "politpro": { "wert": null, "url": "https://politpro.eu/de/sachsen" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Sachsen 2014", "umfrage": 3.3, "ergebnis": 3.8, "basis": "3 Umfragen, 90–180 Tage vorher" },
+    { "name": "Sachsen 2019", "umfrage": 5.7, "ergebnis": 4.5, "basis": "3 Umfragen, 90–180 Tage vorher" },
+    { "name": "Sachsen 2024", "umfrage": 2.0, "ergebnis": 0.9, "basis": "1 Umfrage, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-11-11", "institut": "INSA", "fdp": null },
+    { "datum": "2026-05-21", "institut": "INSA", "fdp": null },
+    { "datum": "2025-06-07", "institut": "INSA", "fdp": null }
+  ]
+}

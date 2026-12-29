@@ -1,0 +1,29 @@
+{
+  "kuerzel": "th",
+  "name": "Thüringen",
+  "kurz": "Thüringen",
+  "parlament": "den Thüringer Landtag",
+  "termin": "2029-09-02",
+  "terminFest": false,
+  "terminText": "Herbst 2029",
+  "letzteWahl": { "datum": "2024-09-01", "ergebnis": 1.1 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/thueringen.htm",
+  "politpro": { "wert": null, "url": "https://politpro.eu/de/thueringen" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Thüringen 2014", "umfrage": 2.0, "ergebnis": 2.5, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Thüringen 2019", "umfrage": 5.0, "ergebnis": 5.0, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "Thüringen 2024", "umfrage": 1.9, "ergebnis": 1.1, "basis": "3 Umfragen, 90–180 Tage vorher, davon 1 ohne FDP-Ausweis" }
+  ],
+  "umfragen": [
+    { "datum": "2026-12-04", "institut": "INSA", "fdp": null },
+    { "datum": "2026-11-06", "institut": "INSA", "fdp": null },
+    { "datum": "2026-07-02", "institut": "INSA", "fdp": null },
+    { "datum": "2026-04-10", "institut": "INSA", "fdp": null },
+    { "datum": "2026-02-06", "institut": "INSA", "fdp": null },
+    { "datum": "2025-12-11", "institut": "INSA", "fdp": null },
+    { "datum": "2025-09-11", "institut": "INSA", "fdp": null },
+    { "datum": "2025-05-08", "institut": "INSA", "fdp": null },
+    { "datum": "2025-02-04", "institut": "INSA", "fdp": null }
+  ]
+}

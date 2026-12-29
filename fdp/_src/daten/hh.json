@@ -1,0 +1,30 @@
+{
+  "kuerzel": "hh",
+  "name": "Hamburg",
+  "kurz": "Hamburg",
+  "parlament": "die Hamburgische Bürgerschaft",
+  "termin": "2030-02-24",
+  "terminFest": false,
+  "terminText": "Anfang 2030",
+  "letzteWahl": { "datum": "2025-03-02", "ergebnis": 2.3 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/hamburg.htm",
+  "politpro": { "wert": 3, "url": "https://politpro.eu/de/hamburg" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Hamburg 2011", "umfrage": 4.0, "ergebnis": 6.7, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "Hamburg 2015", "umfrage": 2.0, "ergebnis": 7.4, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Hamburg 2020", "umfrage": 7.0, "ergebnis": 4.96, "basis": "3 Umfragen, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-09-30", "institut": "Trend Research Hamburg", "fdp": 3.0 },
+    { "datum": "2026-06-20", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-03-25", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-02-27", "institut": "Forschungsgruppe Wahlen", "fdp": null },
+    { "datum": "2025-02-27", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2025-02-20", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2025-02-14", "institut": "Forschungsgruppe Wahlen", "fdp": 3.0 },
+    { "datum": "2025-02-05", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2025-01-27", "institut": "Trend Research Hamburg", "fdp": 3.0 },
+    { "datum": "2025-01-15", "institut": "Infratest dimap", "fdp": 4.0 }
+  ]
+}

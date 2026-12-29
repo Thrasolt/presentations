@@ -1,0 +1,40 @@
+{
+  "kuerzel": "mv",
+  "name": "Mecklenburg-Vorpommern",
+  "kurz": "Meck.-Vorp.",
+  "parlament": "den Landtag Mecklenburg-Vorpommern",
+  "termin": "2031-09-21",
+  "terminFest": false,
+  "terminText": "Herbst 2031",
+  "letzteWahl": { "datum": "2026-09-20", "ergebnis": 1.0 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/mecklenburg-vorpommern.htm",
+  "politpro": { "wert": null, "url": "https://politpro.eu/de/mecklenburg-vorpommern" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Meck.-Vorp. 2011", "umfrage": 3.0, "ergebnis": 2.8, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Meck.-Vorp. 2016", "umfrage": 4.0, "ergebnis": 3.0, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Meck.-Vorp. 2021", "umfrage": 6.0, "ergebnis": 5.8, "basis": "1 Umfrage, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-10-29", "institut": "INSA", "fdp": null },
+    { "datum": "2026-09-17", "institut": "Forschungsgruppe Wahlen", "fdp": null },
+    { "datum": "2026-09-16", "institut": "INSA", "fdp": null },
+    { "datum": "2026-09-11", "institut": "Forschungsgruppe Wahlen", "fdp": null },
+    { "datum": "2026-09-10", "institut": "pollytix", "fdp": 2.0 },
+    { "datum": "2026-09-10", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-09-10", "institut": "INSA", "fdp": null },
+    { "datum": "2026-09-03", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-09-02", "institut": "Forsa", "fdp": null },
+    { "datum": "2026-08-13", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-07-09", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-06-22", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-05-13", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-03-17", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-02-19", "institut": "Forsa", "fdp": 2.0 },
+    { "datum": "2026-01-27", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-09-25", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-04-28", "institut": "INSA", "fdp": null },
+    { "datum": "2025-02-07", "institut": "Forsa", "fdp": 3.0 },
+    { "datum": "2025-01-28", "institut": "Infratest dimap", "fdp": 3.0 }
+  ]
+}

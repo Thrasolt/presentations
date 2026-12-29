@@ -1,0 +1,35 @@
+{
+  "kuerzel": "bw",
+  "name": "Baden-Württemberg",
+  "kurz": "BW",
+  "parlament": "den Landtag von Baden-Württemberg",
+  "termin": "2031-03-09",
+  "terminFest": false,
+  "terminText": "Frühjahr 2031",
+  "letzteWahl": { "datum": "2026-03-08", "ergebnis": 4.4 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/baden-wuerttemberg.htm",
+  "politpro": { "wert": 4, "url": "https://politpro.eu/de/baden-wuerttemberg" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "BW 2011", "umfrage": 5.5, "ergebnis": 5.3, "basis": "6 Umfragen, 90–180 Tage vorher" },
+    { "name": "BW 2016", "umfrage": 5.0, "ergebnis": 8.3, "basis": "4 Umfragen, 90–180 Tage vorher" },
+    { "name": "BW 2021", "umfrage": 6.5, "ergebnis": 10.5, "basis": "2 Umfragen, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-12-26", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-10-15", "institut": "Infratest dimap", "fdp": 4.0 },
+    { "datum": "2026-04-10", "institut": "Allensbach", "fdp": 4.0 },
+    { "datum": "2026-03-05", "institut": "Forschungsgruppe Wahlen", "fdp": 5.5 },
+    { "datum": "2026-03-04", "institut": "INSA", "fdp": 6.0 },
+    { "datum": "2026-02-27", "institut": "Forschungsgruppe Wahlen", "fdp": 6.0 },
+    { "datum": "2026-02-26", "institut": "Infratest dimap", "fdp": 6.0 },
+    { "datum": "2026-02-23", "institut": "INSA", "fdp": 6.0 },
+    { "datum": "2026-01-29", "institut": "INSA", "fdp": 5.0 },
+    { "datum": "2026-01-22", "institut": "Infratest dimap", "fdp": 5.0 },
+    { "datum": "2025-10-16", "institut": "Infratest dimap", "fdp": 5.0 },
+    { "datum": "2025-10-16", "institut": "INSA", "fdp": 7.0 },
+    { "datum": "2025-05-15", "institut": "Infratest dimap", "fdp": 5.0 },
+    { "datum": "2025-05-09", "institut": "INSA", "fdp": 6.0 },
+    { "datum": "2025-02-15", "institut": "INSA", "fdp": 5.0 }
+  ]
+}

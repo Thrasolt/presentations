@@ -1,0 +1,28 @@
+{
+  "kuerzel": "by",
+  "name": "Bayern",
+  "kurz": "Bayern",
+  "parlament": "den Bayerischen Landtag",
+  "termin": "2028-10-08",
+  "terminFest": false,
+  "terminText": "Herbst 2028",
+  "letzteWahl": { "datum": "2023-10-08", "ergebnis": 3.0 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/bayern.htm",
+  "politpro": { "wert": 2, "url": "https://politpro.eu/de/bayern" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Bayern 2013", "umfrage": 3.4, "ergebnis": 3.3, "basis": "5 Umfragen, 90–180 Tage vorher" },
+    { "name": "Bayern 2018", "umfrage": 5.6, "ergebnis": 5.1, "basis": "8 Umfragen, 90–180 Tage vorher" },
+    { "name": "Bayern 2023", "umfrage": 4.2, "ergebnis": 3.0, "basis": "6 Umfragen, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-10-20", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-10-19", "institut": "GMS", "fdp": 2.0 },
+    { "datum": "2026-03-03", "institut": "GMS", "fdp": 2.0 },
+    { "datum": "2026-01-14", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-01-05", "institut": "GMS", "fdp": 2.0 },
+    { "datum": "2025-12-11", "institut": "GMS", "fdp": 2.0 },
+    { "datum": "2025-09-30", "institut": "GMS", "fdp": 2.0 },
+    { "datum": "2025-09-12", "institut": "Forsa", "fdp": 2.0 }
+  ]
+}

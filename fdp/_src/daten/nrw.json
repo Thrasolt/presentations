@@ -1,0 +1,34 @@
+{
+  "kuerzel": "nrw",
+  "name": "Nordrhein-Westfalen",
+  "kurz": "NRW",
+  "parlament": "den NRW-Landtag",
+  "termin": "2027-04-25",
+  "terminFest": true,
+  "terminText": "25. April 2027",
+  "letzteWahl": { "datum": "2022-05-15", "ergebnis": 5.9 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/nordrhein-westfalen.htm",
+  "politpro": { "wert": 3.1, "url": "https://politpro.eu/de/nordrhein-westfalen" },
+  "kompetenz": 12,
+  "aggregatorExtra": { "wert": 3.6, "label": "PolitFacts<br>Umfrageindex (15.11.)" },
+  "notiz": "Spitzenkandidat Henning Höne &ndash; auf der Landeswahlversammlung in Duisburg am 5. Dezember 2026 mit 92,5&nbsp;% gewählt &ndash; hat laut Infratest-dimap-NRW-Trend November 2026 einen Bekanntheitsgrad von nur rund 8&ndash;13&nbsp;%.",
+  "quellen": [ "NRWTREND November 2026: <a href=\"https://www.infratest-dimap.de/umfragen-analysen/bundeslaender/nordrhein-westfalen/laendertrend/2026/november/\" target=\"_blank\" rel=\"noopener\">Infratest dimap</a>", "Aggregatoren: <a href=\"https://politfacts.de/prognosen/wahlprognose-nordrhein-westfalen-2027\" target=\"_blank\" rel=\"noopener\">PolitFacts</a>, <a href=\"https://politpro.eu/de/nordrhein-westfalen\" target=\"_blank\" rel=\"noopener\">PolitPro Wahltrend</a>", "Wahl Spitzenkandidat: <a href=\"https://www.fdp.nrw/sites/default/files/2026-12/WahlergebnisseLWVLTW2026FDPNRW_0.pdf\" target=\"_blank\" rel=\"noopener\">FDP NRW, Ergebnisse der Landeswahlversammlung</a>", "Wahltermin 25.&nbsp;April 2027: <a href=\"https://www.land.nrw/pressemitteilung/kabinett-setzt-landtagswahl-2027-auf-den-25-april-fest\" target=\"_blank\" rel=\"noopener\">Kabinettsbeschluss NRW</a>", "NRW-Wahlen 2012/2017/2022 Ergebnisse: <a href=\"https://wahlergebnisse.nrw/\" target=\"_blank\" rel=\"noopener\">wahlergebnisse.nrw</a>, <a href=\"https://de.wikipedia.org/wiki/Wahl_zum_19._Landtag_Nordrhein-Westfalen\" target=\"_blank\" rel=\"noopener\">Wikipedia</a>" ],
+  "fruehereWahlen": [
+    { "name": "NRW 2012", "umfrage": 4.0, "ergebnis": 8.6 },
+    { "name": "NRW 2017", "umfrage": 8.0, "ergebnis": 12.6 },
+    { "name": "NRW 2022", "umfrage": 12.0, "ergebnis": 5.9 }
+  ],
+  "umfragen": [
+    { "datum": "2026-11-15", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2026-10-16", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-09-23", "institut": "Forsa", "fdp": 3.0 },
+    { "datum": "2026-06-28", "institut": "Infratest dimap", "fdp": 5.0 },
+    { "datum": "2026-05-08", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-04-22", "institut": "Forsa", "fdp": 3.0 },
+    { "datum": "2026-02-01", "institut": "Infratest dimap", "fdp": 4.0 },
+    { "datum": "2025-11-23", "institut": "INSA", "fdp": 5.0 },
+    { "datum": "2025-08-22", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2025-07-09", "institut": "Forsa", "fdp": 3.0 },
+    { "datum": "2025-06-29", "institut": "Infratest dimap", "fdp": 3.0 }
+  ]
+}

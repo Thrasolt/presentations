@@ -1,0 +1,24 @@
+{
+  "kuerzel": "sl",
+  "name": "Saarland",
+  "kurz": "Saarland",
+  "parlament": "den Landtag des Saarlandes",
+  "termin": "2027-04-18",
+  "terminFest": true,
+  "terminText": "18. April 2027",
+  "letzteWahl": { "datum": "2022-03-27", "ergebnis": 4.8 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/saarland.htm",
+  "politpro": { "wert": 3, "url": "https://politpro.eu/de/saarland" },
+  "notiz": "Die FDP Saar tritt mit einem Duo an: Jorgo Chatzimarkakis auf Platz&nbsp;1 und die Landesvorsitzende Angelika Hießerich-Peter auf Platz&nbsp;2. Die Nominierung war innerparteilich umkämpft.",
+  "quellen": [ "Spitzenduo: <a href=\"https://www.fdp.de/fdp-saar-stellt-weichen-fuer-landtagswahl\" target=\"_blank\" rel=\"noopener\">FDP</a>, <a href=\"https://www.saarnews.com/high-noon-bei-den-saar-liberalen-fdp-geht-gespalten-in-den-saar-wahlkampf/\" target=\"_blank\" rel=\"noopener\">saarnews</a>" ],
+  "fruehereWahlen": [
+    { "name": "Saarland 2012", "umfrage": 5.0, "ergebnis": 1.2, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Saarland 2017", "umfrage": 3.0, "ergebnis": 3.3, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Saarland 2022", "umfrage": 8.0, "ergebnis": 4.8, "basis": "1 Umfrage, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-11-04", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2025-12-03", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-04-02", "institut": "Infratest dimap", "fdp": 3.0 }
+  ]
+}

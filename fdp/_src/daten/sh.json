@@ -1,0 +1,25 @@
+{
+  "kuerzel": "sh",
+  "name": "Schleswig-Holstein",
+  "kurz": "Schlesw.-H.",
+  "parlament": "den Schleswig-Holsteinischen Landtag",
+  "termin": "2027-04-18",
+  "terminFest": true,
+  "terminText": "18. April 2027",
+  "letzteWahl": { "datum": "2022-05-08", "ergebnis": 6.4 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/schleswig-holstein.htm",
+  "politpro": { "wert": 4, "url": "https://politpro.eu/de/schleswig-holstein" },
+  "notiz": "Spitzenkandidat ist der Landesvorsitzende Christopher Vogt, gewählt in Neumünster mit 186 von 197 Stimmen (94,4&nbsp;%).",
+  "quellen": [ "Spitzenkandidat: <a href=\"https://www.nordschleswiger.dk/deutschland/landtagswahl-2027-vogt-zum-fdp-spitzenkandidaten-gewaehlt/3438619\" target=\"_blank\" rel=\"noopener\">Der Nordschleswiger</a>" ],
+  "fruehereWahlen": [
+    { "name": "Schlesw.-H. 2012", "umfrage": 3.5, "ergebnis": 8.2, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "Schlesw.-H. 2017", "umfrage": 9.0, "ergebnis": 11.5, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Schlesw.-H. 2022", "umfrage": 12.0, "ergebnis": 6.4, "basis": "3 Umfragen, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-12-03", "institut": "Infratest dimap", "fdp": 4.0 },
+    { "datum": "2026-07-14", "institut": "INSA", "fdp": 6.0 },
+    { "datum": "2026-04-16", "institut": "Infratest dimap", "fdp": 4.0 },
+    { "datum": "2025-01-22", "institut": "INSA", "fdp": 4.0 }
+  ]
+}

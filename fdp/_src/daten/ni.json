@@ -1,0 +1,27 @@
+{
+  "kuerzel": "ni",
+  "name": "Niedersachsen",
+  "kurz": "Niedersachsen",
+  "parlament": "den Niedersächsischen Landtag",
+  "termin": "2027-09-26",
+  "terminFest": true,
+  "terminText": "26. September 2027",
+  "letzteWahl": { "datum": "2022-10-09", "ergebnis": 4.7 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/niedersachsen.htm",
+  "politpro": { "wert": 4, "url": "https://politpro.eu/de/niedersachsen" },
+  "notiz": "Der Landesvorstand hat den Landesvorsitzenden Gero Hocker im November 2026 als Spitzenkandidaten nominiert; über die Landesliste entscheidet laut Partei ein Landesparteitag im März 2027.",
+  "quellen": [ "Spitzenkandidat: <a href=\"https://www.fdp.de/fdp-niedersachsen-ist-bereit-fuer-den-wahlkampf\" target=\"_blank\" rel=\"noopener\">FDP</a>" ],
+  "fruehereWahlen": [
+    { "name": "Niedersachsen 2013", "umfrage": 4.0, "ergebnis": 9.9, "basis": "3 Umfragen, 90–180 Tage vorher" },
+    { "name": "Niedersachsen 2017", "umfrage": 7.5, "ergebnis": 7.5, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "Niedersachsen 2022", "umfrage": 7.0, "ergebnis": 4.7, "basis": "4 Umfragen, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-11-19", "institut": "Infratest dimap", "fdp": 4.0 },
+    { "datum": "2026-09-11", "institut": "INSA", "fdp": 5.0 },
+    { "datum": "2026-04-22", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-02-25", "institut": "Allensbach", "fdp": 3.0 },
+    { "datum": "2025-11-19", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2025-02-19", "institut": "INSA", "fdp": 5.0 }
+  ]
+}

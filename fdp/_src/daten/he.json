@@ -1,0 +1,27 @@
+{
+  "kuerzel": "he",
+  "name": "Hessen",
+  "kurz": "Hessen",
+  "parlament": "den Hessischen Landtag",
+  "termin": "2028-10-08",
+  "terminFest": false,
+  "terminText": "Herbst 2028",
+  "letzteWahl": { "datum": "2023-10-08", "ergebnis": 5.0 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/hessen.htm",
+  "politpro": { "wert": 4, "url": "https://politpro.eu/de/hessen" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Hessen 2013", "umfrage": 4.5, "ergebnis": 5.0, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "Hessen 2018", "umfrage": 7.3, "ergebnis": 7.5, "basis": "3 Umfragen, 90–180 Tage vorher" },
+    { "name": "Hessen 2023", "umfrage": 7.0, "ergebnis": 5.0, "basis": "2 Umfragen, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-10-27", "institut": "Infratest dimap", "fdp": 4.0 },
+    { "datum": "2026-04-29", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-03-18", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-02-02", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2025-10-09", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2025-06-23", "institut": "Infratest dimap", "fdp": 4.0 },
+    { "datum": "2025-03-25", "institut": "INSA", "fdp": 3.0 }
+  ]
+}

@@ -2,3 +2,6 @@ node_modules/
 public/
 dist/
 .claude/settings.local.json
+# Aus fdp/_src erzeugt
+fdp/index.html
+fdp/*/index.html

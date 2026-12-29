@@ -1,0 +1,31 @@
+{
+  "kuerzel": "rp",
+  "name": "Rheinland-Pfalz",
+  "kurz": "RP",
+  "parlament": "den Landtag Rheinland-Pfalz",
+  "termin": "2031-03-23",
+  "terminFest": false,
+  "terminText": "Frühjahr 2031",
+  "letzteWahl": { "datum": "2026-03-22", "ergebnis": 2.1 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/rheinland-pfalz.htm",
+  "politpro": { "wert": 3, "url": "https://politpro.eu/de/rheinland-pfalz" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "RP 2011", "umfrage": 4.7, "ergebnis": 4.2, "basis": "3 Umfragen, 90–180 Tage vorher" },
+    { "name": "RP 2016", "umfrage": 4.7, "ergebnis": 6.2, "basis": "5 Umfragen, 90–180 Tage vorher" },
+    { "name": "RP 2021", "umfrage": 5.0, "ergebnis": 5.5, "basis": "2 Umfragen, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-08-20", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2026-03-19", "institut": "Forschungsgruppe Wahlen", "fdp": null },
+    { "datum": "2026-03-18", "institut": "INSA", "fdp": null },
+    { "datum": "2026-03-13", "institut": "Forschungsgruppe Wahlen", "fdp": null },
+    { "datum": "2026-03-12", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-02-26", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-01-22", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-10-09", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-10-04", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2025-06-05", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2025-04-02", "institut": "INSA", "fdp": 2.0 }
+  ]
+}

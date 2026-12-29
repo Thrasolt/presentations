@@ -1,0 +1,38 @@
+{
+  "kuerzel": "st",
+  "name": "Sachsen-Anhalt",
+  "kurz": "Sachsen-A.",
+  "parlament": "den Landtag von Sachsen-Anhalt",
+  "termin": "2031-09-07",
+  "terminFest": false,
+  "terminText": "Herbst 2031",
+  "letzteWahl": { "datum": "2026-09-06", "ergebnis": 2.6 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/sachsen-anhalt.htm",
+  "politpro": { "wert": null, "url": "https://politpro.eu/de/sachsen-anhalt" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Sachsen-A. 2011", "umfrage": 5.0, "ergebnis": 3.8, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Sachsen-A. 2016", "umfrage": 3.0, "ergebnis": 4.9, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Sachsen-A. 2021", "umfrage": 5.0, "ergebnis": 6.4, "basis": "1 Umfrage, 90–180 Tage vorher" }
+  ],
+  "umfragen": [
+    { "datum": "2026-12-07", "institut": "INSA", "fdp": null },
+    { "datum": "2026-09-03", "institut": "Forschungsgruppe Wahlen", "fdp": 3.0 },
+    { "datum": "2026-09-02", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-08-28", "institut": "Forschungsgruppe Wahlen", "fdp": 3.0 },
+    { "datum": "2026-08-26", "institut": "Infratest dimap", "fdp": 3.0 },
+    { "datum": "2026-08-12", "institut": "pollytix", "fdp": 2.0 },
+    { "datum": "2026-08-10", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-07-30", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-07-23", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-07-03", "institut": "INSA", "fdp": 4.0 },
+    { "datum": "2026-05-13", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-05-07", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-03-25", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2026-01-27", "institut": "INSA", "fdp": 2.0 },
+    { "datum": "2025-10-15", "institut": "INSA", "fdp": 3.0 },
+    { "datum": "2025-09-04", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-06-19", "institut": "INSA", "fdp": 2.0 },
+    { "datum": "2025-01-16", "institut": "INSA", "fdp": 4.0 }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kuerzel": "bb",
+  "name": "Brandenburg",
+  "kurz": "Brandenburg",
+  "parlament": "den Landtag Brandenburg",
+  "termin": "2029-09-23",
+  "terminFest": false,
+  "terminText": "Herbst 2029",
+  "letzteWahl": { "datum": "2024-09-22", "ergebnis": 0.8 },
+  "umfragenQuelle": "https://www.wahlrecht.de/umfragen/landtage/brandenburg.htm",
+  "politpro": { "wert": null, "url": "https://politpro.eu/de/brandenburg" },
+  "quellen": [],
+  "fruehereWahlen": [
+    { "name": "Brandenburg 2014", "umfrage": 2.0, "ergebnis": 1.5, "basis": "1 Umfrage, 90–180 Tage vorher" },
+    { "name": "Brandenburg 2019", "umfrage": 5.0, "ergebnis": 4.1, "basis": "2 Umfragen, 90–180 Tage vorher" },
+    { "name": "Brandenburg 2024", "umfrage": 2.5, "ergebnis": 0.8, "basis": "3 Umfragen, 90–180 Tage vorher, davon 1 ohne FDP-Ausweis" }
+  ],
+  "umfragen": [
+    { "datum": "2026-12-09", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-10-09", "institut": "INSA", "fdp": null },
+    { "datum": "2026-06-24", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2026-03-20", "institut": "INSA", "fdp": null },
+    { "datum": "2026-01-15", "institut": "INSA", "fdp": null },
+    { "datum": "2025-12-10", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-09-18", "institut": "INSA", "fdp": 2.0 },
+    { "datum": "2025-06-25", "institut": "Infratest dimap", "fdp": null },
+    { "datum": "2025-01-28", "institut": "INSA", "fdp": 2.0 }
+  ]
+}
