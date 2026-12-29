@@ -127,7 +127,7 @@ function uebersicht(wahlen) {
   const gruppe = t => `<tr class="group"><td colspan="5">${t}</td></tr>`;
   const s = [...wahlen].sort((a, b) => a.termin.localeCompare(b.termin) || a.name.localeCompare(b.name, 'de'));
   return `<table class="overview">
-      <thead><tr><th>Land</th><th>Nächste Wahl</th><th class="num">Start&shy;wert</th><th class="num">Modell&nbsp;B</th><th class="num">Modell&nbsp;A</th></tr></thead>
+      <thead><tr><th>Land</th><th>Nächste Wahl</th><th class="num">Start&shy;wert</th><th class="num">Monte-Carlo</th><th class="num">Normal&shy;verteilung</th></tr></thead>
       <tbody>
         ${gruppe('Wahl 2027')}
         ${s.filter(w => !w.fern).map(zeile).join('\n        ')}
@@ -135,7 +135,7 @@ function uebersicht(wahlen) {
         ${s.filter(w => w.fern).map(zeile).join('\n        ')}
       </tbody>
     </table>
-    <p class="footnote">* Kein Institut weist die FDP einzeln aus, Startwert geschätzt (<a href="#nicht-ausgewiesen">warum</a>). Modell&nbsp;B (Basismodell) überträgt frühere Wahlverläufe, Modell&nbsp;A streut nur um den Startwert. Der Abstand zwischen beiden zeigt, wie unsicher die Zahlen sind.</p>`;
+    <p class="footnote">* Kein Institut weist die FDP einzeln aus, Startwert geschätzt (<a href="#nicht-ausgewiesen">warum</a>). Das historische Monte-Carlo (Basismodell) überträgt frühere Wahlverläufe, die Normalverteilung streut nur um den Startwert. Der Abstand zwischen beiden zeigt, wie unsicher die Zahlen sind.</p>`;
 }
 
 const regler = (slot, id, label, einheit, attrs, extra = '') => `
@@ -187,7 +187,7 @@ function seite(w, g, wahlen, bund) {
     <div class="callout">
       <strong>Momentaufnahme, keine Prognose.</strong> Bis zur Wahl dauert es noch mehr als ein Jahr. Die Zahl sagt,
       wie es stünde, wenn in etwa drei bis sechs Monaten gewählt würde: So groß war der Abstand zwischen Umfrage und Wahl bei den Vergleichswahlen.
-      Nur Modell&nbsp;C rechnet mit der tatsächlichen Restzeit.
+      Nur der Random Walk rechnet mit der tatsächlichen Restzeit.
     </div>` : '';
 
   return `<!DOCTYPE html>
@@ -220,7 +220,7 @@ function seite(w, g, wahlen, bund) {
       <div class="stat">
         <div class="label">Basismodell · Einzugswahrscheinlichkeit</div>
         <div class="value ${farbe(p)}">${chance(p)}</div>
-        <div class="sub">${w.fern ? 'Momentaufnahme, keine Prognose' : 'Modell B'} · Modell A: ${chance(chanceA(w.start))}</div>
+        <div class="sub">${w.fern ? 'Momentaufnahme, keine Prognose' : 'Historisches Monte-Carlo'}<br>Normalverteilung: ${chance(chanceA(w.start))}</div>
       </div>
       <div class="stat">
         <div class="label">${w.geschaetzt ? 'Startwert (geschätzt)' : w.basis.length ? 'Aktueller Umfrageschnitt' : 'Letztes Wahlergebnis'}</div>
@@ -347,8 +347,8 @@ function seite(w, g, wahlen, bund) {
     ${h2('Wie belastbar ist das?')}
     <p>
       <strong>Rückblick:</strong> Bei 22 Landtagswahlen seit 2005 stand die FDP drei bis sechs Monate vorher zwischen 2 und 4,5&nbsp;%.
-      Fünfmal schaffte sie den Einzug (23&nbsp;%). Mit den damals verfügbaren Daten hätte Modell&nbsp;A im Schnitt 17&nbsp;% angegeben,
-      Modell&nbsp;B 15&nbsp;%. Beide sind also eher zu vorsichtig, und Modell&nbsp;A traf die Einzelfälle besser
+      Fünfmal schaffte sie den Einzug (23&nbsp;%). Mit den damals verfügbaren Daten hätte die Normalverteilung im Schnitt 17&nbsp;% angegeben,
+      das historische Monte-Carlo 15&nbsp;%. Beide sind also eher zu vorsichtig, und die Normalverteilung traf die Einzelfälle besser
       (Brier-Wert ${BRIER_A} gegen ${BRIER_B}, kleiner ist besser).
     </p>
     <p>Viele Durchläufe reduzieren den Zufallsfehler, aber nicht die Unsicherheit der Annahmen:</p>
@@ -365,7 +365,7 @@ function seite(w, g, wahlen, bund) {
       Das Basismodell sieht die Chance der FDP auf ${imParlament ? 'den Wiedereinzug' : 'die Rückkehr'} in ${w.parlament}
       ${w.fern ? 'nach heutigem Stand ' : ''}bei <strong>${chance(p)}</strong>${pMax < 0.001 ? ', auch in allen anderen Szenarien liegt sie unter 0,1&nbsp;%' : `, mit einem Korridor von
       ${chance(pMin)} (sehr pessimistisch) bis ${chance(pMax)} (optimistisch)`}.
-      Die einfachere Normalverteilung (Modell&nbsp;A) kommt auf ${chance(chanceA(w.start))}. Der Abstand zeigt, wie stark das
+      Die einfachere Normalverteilung kommt auf ${chance(chanceA(w.start))}. Der Abstand zeigt, wie stark das
       Ergebnis von wenigen Vergleichswahlen abhängt.
     </p>
 

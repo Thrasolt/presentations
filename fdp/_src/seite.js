@@ -34,9 +34,9 @@ const state = { model: 'B', data: 'basic' };
 let nSim = 100000;
 
 const MODELL = {
-  A: { titel: 'Modell A · Normalverteilung', slots: ['mu', 'sigA'] },
-  B: { titel: 'Modell B · Historisches Monte-Carlo', slots: ['mu', 'sigB', 'wOld', 'nSim'] },
-  C: { titel: 'Modell C · Random Walk', slots: ['mu', 'sigDay', 'drift', 'nSim'] },
+  A: { titel: 'Normalverteilung', slots: ['mu', 'sigA'] },
+  B: { titel: 'Historisches Monte-Carlo', slots: ['mu', 'sigB', 'wOld', 'nSim'] },
+  C: { titel: 'Random Walk', slots: ['mu', 'sigDay', 'drift', 'nSim'] },
 };
 
 function aktiveSlots() {
